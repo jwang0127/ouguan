@@ -114,36 +114,6 @@
       "second_round_path": "Winner faces Omonoia",
       "loser_path": "Conference League qualifying",
       "kickoff_bjt": "2026-07-08 23:00"
-    },
-    {
-      "match_id": "q1-12",
-      "date": "2026-07-08",
-      "kickoff_cet": "18:00",
-      "home": "Flora Tallinn",
-      "away": "Iberia Tbilisi",
-      "second_round_path": "Winner faces Slovan Bratislava",
-      "loser_path": "Conference League qualifying",
-      "kickoff_bjt": "2026-07-09 00:00"
-    },
-    {
-      "match_id": "q1-13",
-      "date": "2026-07-08",
-      "kickoff_cet": "19:00",
-      "home": "Vitebsk",
-      "away": "Universitatea Craiova",
-      "second_round_path": "Winner faces Borac/Levski Sofia",
-      "loser_path": "Conference League qualifying",
-      "kickoff_bjt": "2026-07-09 01:00"
-    },
-    {
-      "match_id": "q1-14",
-      "date": "2026-07-08",
-      "kickoff_cet": "19:00",
-      "home": "Petrocub",
-      "away": "Egnatia",
-      "second_round_path": "Winner faces Celje",
-      "loser_path": "Conference League qualifying",
-      "kickoff_bjt": "2026-07-09 01:00"
     }
   ]
 }

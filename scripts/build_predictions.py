@@ -13,7 +13,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
-OUT_DATE = "20260707_20260708"
+OUT_DATE = "20260708"
+TARGET_BJT_DATE = "2026-07-08"
 BJT = timezone(timedelta(hours=8))
 SPORTTERY_SOURCE = Path(r"C:\Users\Administrator\Documents\世界杯预测\data\20260708.json")
 
@@ -76,6 +77,14 @@ def zh_path(path: str) -> str:
     for team in sorted(TEAM_ZH, key=len, reverse=True):
         out = out.replace(team, TEAM_ZH[team])
     return out
+
+
+def bjt_time(item: dict[str, Any]) -> str:
+    return str(item["kickoff_bjt"]).split()[1]
+
+
+def bjt_date(item: dict[str, Any]) -> str:
+    return str(item["kickoff_bjt"]).split()[0]
 
 
 SPORTTERY_TEAM_MAP = {
@@ -523,9 +532,14 @@ def render_parlay_section(payload: dict[str, Any]) -> str:
 
 def render_index(predictions: list[dict[str, Any]]) -> str:
     rows = []
-    cards = []
+    cards_by_time: dict[str, list[str]] = {}
     parlays = parlay_payload(predictions)
-    for item in predictions:
+    current_time = ""
+    for item in sorted(predictions, key=lambda row: row["kickoff_bjt"]):
+        time_label = bjt_time(item)
+        if time_label != current_time:
+            current_time = time_label
+            rows.append(f"<tr class=\"time-band\"><td colspan=\"7\">北京时间 {time_label} 开赛</td></tr>")
         p = item["probabilities_90min"]
         score = item["score_prediction"]
         rows.append(
@@ -542,7 +556,7 @@ def render_index(predictions: list[dict[str, Any]]) -> str:
         if item.get("market_snapshot") and item["market_snapshot"].get("match_num"):
             lottery = f"<p class=\"lottery\">{item['market_snapshot']['match_num']} 竞彩赔率</p>"
         risks = "".join(f"<li>{risk}</li>" for risk in item["risk_tags"])
-        cards.append(
+        cards_by_time.setdefault(time_label, []).append(
             f"""
             <article class="match-card">
               <div class="match-head">
@@ -561,6 +575,15 @@ def render_index(predictions: list[dict[str, Any]]) -> str:
             </article>
             """
         )
+    card_sections = "".join(
+        f"""
+        <section class="time-layer">
+          <h2>北京时间 {time_label} 开赛</h2>
+          <div class="grid">{''.join(cards_by_time[time_label])}</div>
+        </section>
+        """
+        for time_label in sorted(cards_by_time)
+    )
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -572,19 +595,19 @@ def render_index(predictions: list[dict[str, Any]]) -> str:
 <body>
   <header>
     <p>2026/27 赛季欧洲冠军联赛</p>
-    <h1>欧冠资格赛首轮预测看板</h1>
+    <h1>7月8日欧冠资格赛预测看板</h1>
     <span>生成时间：{datetime.now(BJT).strftime("%Y-%m-%d %H:%M")} 北京时间</span>
   </header>
   <main>
     <section class="summary">
-      <h2>首轮首回合总览</h2>
+      <h2>北京时间 {TARGET_BJT_DATE} 分时总览</h2>
       <div class="table-wrap"><table><thead><tr><th>北京时间</th><th>比赛</th><th>方向</th><th>主比分</th><th>总进球</th><th>两回合倾向</th><th>信心</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
     </section>
     {render_parlay_section(parlays)}
-    <section class="grid">{''.join(cards)}</section>
+    {card_sections}
     <section class="sources">
       <h2>数据与模型说明</h2>
-      <p>赛程以欧足联官方资格赛页面为准；只覆盖欧足联当地日期 2026-07-07 和 2026-07-08 的欧冠资格赛首回合。已开售的周二201/202/203 接入中国竞彩网胜平负、总进球、比分和半全场赔率；未开售场次只用欧战系数和资格赛首回合模型，赔率维度降权。</p>
+      <p>赛程以欧足联官方资格赛页面为准；本页只展示北京时间 {TARGET_BJT_DATE} 开赛的欧冠资格赛首回合。已开售的周二201/202/203 接入中国竞彩网胜平负、总进球、比分和半全场赔率；未开售场次只用欧战系数和资格赛首回合模型，赔率维度降权。</p>
       <p>以上仅为公开信息整理后的娱乐分析，不构成投注建议。</p>
     </section>
   </main>
@@ -598,7 +621,7 @@ def label(direction: str) -> str:
 
 def css() -> str:
     return """
-*{box-sizing:border-box}body{margin:0;font-family:Arial,'Microsoft YaHei',sans-serif;background:#f4f7f6;color:#15201d}header{padding:32px 5vw;background:#12332c;color:white}header p{margin:0 0 8px;color:#9ed8c7;text-transform:uppercase;letter-spacing:.08em}h1{margin:0;font-size:34px}header span{display:block;margin-top:12px;color:#c8ded7}main{max-width:1240px;margin:0 auto;padding:28px 20px}.summary,.sources{background:white;border:1px solid #dce6e2;border-radius:8px;padding:20px;margin-bottom:20px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{padding:12px 10px;border-bottom:1px solid #e6eeeb;text-align:left;white-space:nowrap}th{font-size:13px;color:#5b6d67;background:#f6faf8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}.match-card{background:white;border:1px solid #dce6e2;border-radius:8px;padding:18px}.match-head{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #e6eeeb;padding-bottom:14px}.match-head p{margin:0 0 6px;color:#65746f;font-size:13px}.match-head h2{font-size:20px;margin:0}.lottery{margin-top:6px;color:#1f6f5b;font-weight:700}.match-head small{color:#72817c}.match-head time{font-weight:700;color:#1f6f5b;white-space:nowrap}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.metrics div{background:#f6faf8;border:1px solid #e2ebe7;border-radius:8px;padding:12px;min-height:96px}.metrics small,.metrics em{display:block;color:#65746f;font-style:normal}.metrics strong{display:block;font-size:24px;margin:6px 0;color:#143b33}.score-pool{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.score-pool span{background:#eaf4f0;border:1px solid #d7e8e1;border-radius:999px;padding:7px 10px;font-size:13px}.tail{margin:10px 0;padding:10px 12px;background:#fff8e8;border:1px solid #ead7a7;border-radius:8px;color:#5d4a1f}.match-card ul{margin:12px 0 0;padding-left:20px;color:#455550}.sources p{line-height:1.75}@media(max-width:640px){h1{font-size:26px}.metrics{grid-template-columns:1fr}.match-head{display:block}.match-head time{display:block;margin-top:10px}}"""
+*{box-sizing:border-box}body{margin:0;font-family:Arial,'Microsoft YaHei',sans-serif;background:#f4f7f6;color:#15201d}header{padding:32px 5vw;background:#12332c;color:white}header p{margin:0 0 8px;color:#9ed8c7;text-transform:uppercase;letter-spacing:.08em}h1{margin:0;font-size:34px}header span{display:block;margin-top:12px;color:#c8ded7}main{max-width:1240px;margin:0 auto;padding:28px 20px}.summary,.sources,.time-layer{background:white;border:1px solid #dce6e2;border-radius:8px;padding:20px;margin-bottom:20px}.time-layer h2{margin:0 0 16px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{padding:12px 10px;border-bottom:1px solid #e6eeeb;text-align:left;white-space:nowrap}th{font-size:13px;color:#5b6d67;background:#f6faf8}.time-band td{background:#eaf4f0;color:#143b33;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}.match-card{background:white;border:1px solid #dce6e2;border-radius:8px;padding:18px}.match-head{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #e6eeeb;padding-bottom:14px}.match-head p{margin:0 0 6px;color:#65746f;font-size:13px}.match-head h2{font-size:20px;margin:0}.lottery{margin-top:6px;color:#1f6f5b;font-weight:700}.match-head small{color:#72817c}.match-head time{font-weight:700;color:#1f6f5b;white-space:nowrap}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.metrics div{background:#f6faf8;border:1px solid #e2ebe7;border-radius:8px;padding:12px;min-height:96px}.metrics small,.metrics em{display:block;color:#65746f;font-style:normal}.metrics strong{display:block;font-size:24px;margin:6px 0;color:#143b33}.score-pool{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.score-pool span{background:#eaf4f0;border:1px solid #d7e8e1;border-radius:999px;padding:7px 10px;font-size:13px}.tail{margin:10px 0;padding:10px 12px;background:#fff8e8;border:1px solid #ead7a7;border-radius:8px;color:#5d4a1f}.match-card ul{margin:12px 0 0;padding-left:20px;color:#455550}.sources p{line-height:1.75}@media(max-width:640px){h1{font-size:26px}.metrics{grid-template-columns:1fr}.match-head{display:block}.match-head time{display:block;margin-top:10px}}"""
 
 
 def main() -> int:
@@ -606,8 +629,16 @@ def main() -> int:
     strengths = read_json(DATA_DIR / "team_strength_overrides.json", {})
     odds = read_json(DATA_DIR / "market_odds.json", {})
     odds.update(load_sporttery_ucl_odds())
-    fixtures_payload = [fixture.__dict__ | {"kickoff_bjt": fixture.kickoff_bjt} for fixture in FIXTURES]
-    predictions = [model_match(fixture, strengths, odds) for fixture in FIXTURES]
+    fixtures_payload = [
+        fixture.__dict__ | {"kickoff_bjt": fixture.kickoff_bjt}
+        for fixture in FIXTURES
+        if fixture.kickoff_bjt.startswith(TARGET_BJT_DATE)
+    ]
+    predictions = [
+        prediction
+        for prediction in (model_match(fixture, strengths, odds) for fixture in FIXTURES)
+        if bjt_date(prediction) == TARGET_BJT_DATE
+    ]
     parlays = parlay_payload(predictions)
     write_json(DATA_DIR / f"fixtures_{OUT_DATE}.json", {"source": SOURCES[0], "matches": fixtures_payload})
     write_json(DATA_DIR / f"predictions_{OUT_DATE}.json", {"date_range": OUT_DATE, "matches": predictions})
