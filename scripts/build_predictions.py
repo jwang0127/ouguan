@@ -15,6 +15,16 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 OUT_DATE = "20260707_20260708"
 BJT = timezone(timedelta(hours=8))
+SPORTTERY_SOURCE = Path(r"C:\Users\Administrator\Documents\世界杯预测\data\20260708.json")
+
+SPORTTERY_TEAM_MAP = {
+    "萨巴赫": "Sabah",
+    "新圣徒": "The New Saints",
+    "克拉克斯维克": "Klaksvik",
+    "比森阿泰尔": "Atert Bissen",
+    "雷克雅未克维京人": "Vikingur Reykjavik",
+    "杰尔": "Gyori ETO",
+}
 
 
 SOURCES = [
@@ -76,6 +86,15 @@ def read_json(path: Path, default: Any) -> Any:
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def odds_float(value: Any) -> float | None:
+    try:
+        if value in (None, ""):
+            return None
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
 def write_json(path: Path, payload: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -94,12 +113,61 @@ def normalize_probs(values: dict[str, float]) -> dict[str, float]:
     return {key: value / total for key, value in values.items()}
 
 
+def load_sporttery_ucl_odds() -> dict[str, Any]:
+    payload = read_json(SPORTTERY_SOURCE, {})
+    out: dict[str, Any] = {}
+    for row in payload.get("matches", []):
+        if row.get("leagueCode") != "UCL":
+            continue
+        home = SPORTTERY_TEAM_MAP.get(str(row.get("home", "")))
+        away = SPORTTERY_TEAM_MAP.get(str(row.get("away", "")))
+        if not home or not away:
+            continue
+        odds = row.get("odds") or {}
+        had = odds.get("had") or {}
+        out[f"{home}|{away}"] = {
+            "lottery_id": row.get("id"),
+            "match_num": row.get("matchNumStr"),
+            "updated_at": row.get("lastUpdateTime") or payload.get("lastUpdateTime"),
+            "home": odds_float(had.get("home")),
+            "draw": odds_float(had.get("draw")),
+            "away": odds_float(had.get("away")),
+            "had": odds.get("had") or {},
+            "hhad": odds.get("hhad") or {},
+            "ttg": odds.get("ttg") or {},
+            "crs": odds.get("crs") or {},
+            "hafu": odds.get("hafu") or {},
+        }
+    return out
+
+
 def market_probs(match_key: str, odds: dict[str, Any]) -> dict[str, float] | None:
     row = odds.get(match_key)
     if not row:
         return None
     raw = {key: 1 / float(row[key]) for key in ("home", "draw", "away") if row.get(key)}
     return normalize_probs(raw) if len(raw) == 3 else None
+
+
+def total_goal_target(row: dict[str, Any] | None, strength_signal: float) -> float:
+    if row and row.get("ttg"):
+        priced = []
+        for key, value in row["ttg"].items():
+            if not key.startswith("s") or key == "updatedAt":
+                continue
+            odd = odds_float(value)
+            if not odd:
+                continue
+            total = 7 if key == "s7" else int(key[1:])
+            priced.append((odd, total))
+        if priced:
+            best_odd, best_total = min(priced)
+            if best_total >= 3:
+                return 3.05
+            if best_total == 2 and abs(strength_signal) > 0.65:
+                return 2.65
+            return max(2.15, min(3.25, best_total + 0.15))
+    return 2.55 + min(0.55, abs(strength_signal) * 0.25)
 
 
 def outcome_from_score(home_goals: int, away_goals: int) -> str:
@@ -122,17 +190,53 @@ def score_matrix(home_xg: float, away_xg: float) -> list[dict[str, Any]]:
     return sorted(rows, key=lambda row: row["probability"], reverse=True)
 
 
-def pick_scores(matrix: list[dict[str, Any]], main_outcome: str) -> dict[str, Any]:
-    main_pool = [row for row in matrix if row["outcome"] == main_outcome] or matrix
+def score_weight_from_market(score: str, market_row: dict[str, Any] | None) -> float:
+    if not market_row or not market_row.get("crs"):
+        return 0.0
+    odd = odds_float(market_row["crs"].get(score))
+    if not odd:
+        return 0.0
+    return 1 / odd
+
+
+def rerank_scores(matrix: list[dict[str, Any]], market_row: dict[str, Any] | None, target_total: float) -> list[dict[str, Any]]:
+    max_model = max(row["probability"] for row in matrix) or 1.0
+    max_market = max((score_weight_from_market(row["score"], market_row) for row in matrix), default=0.0) or 1.0
+    ranked = []
+    for row in matrix:
+        total_fit = 1 - min(1, abs(row["total_goals"] - target_total) / 4)
+        market_fit = score_weight_from_market(row["score"], market_row) / max_market
+        model_fit = row["probability"] / max_model
+        score = model_fit * 0.52 + market_fit * 0.36 + total_fit * 0.12
+        if target_total >= 2.55 and row["total_goals"] == 3:
+            score += 0.16
+        if target_total >= 2.55 and row["total_goals"] <= 1:
+            score -= 0.18
+        copied = dict(row)
+        copied["rank_score"] = score
+        copied["market_odds"] = (market_row or {}).get("crs", {}).get(row["score"])
+        ranked.append(copied)
+    return sorted(ranked, key=lambda row: row["rank_score"], reverse=True)
+
+
+def pick_scores(matrix: list[dict[str, Any]], main_outcome: str, market_row: dict[str, Any] | None, target_total: float) -> dict[str, Any]:
+    ranked = rerank_scores(matrix, market_row, target_total)
+    main_pool = [row for row in ranked if row["outcome"] == main_outcome] or ranked
     draw_pool = [row for row in matrix if row["outcome"] == "draw"]
     upset_outcome = "away" if main_outcome == "home" else "home"
-    upset_pool = [row for row in matrix if row["outcome"] == upset_outcome]
+    upset_pool = [row for row in ranked if row["outcome"] == upset_outcome]
+    draw_ranked = [row for row in ranked if row["outcome"] == "draw"]
+    tail_pool = [
+        row for row in ranked
+        if row["total_goals"] >= 3 and row["score"] not in {main_pool[0]["score"]}
+    ]
     return {
         "main_score": main_pool[0]["score"],
         "safe_scores": [row["score"] for row in main_pool[:2]],
-        "draw_protection": [row["score"] for row in draw_pool[:2]],
-        "upset_score": upset_pool[0]["score"] if upset_pool else draw_pool[0]["score"],
-        "top_scores": matrix[:8],
+        "draw_protection": [row["score"] for row in (draw_ranked or draw_pool)[:2]],
+        "upset_score": upset_pool[0]["score"] if upset_pool else (draw_ranked or draw_pool)[0]["score"],
+        "tail_scores": [row["score"] for row in tail_pool[:3]],
+        "top_scores": ranked[:8],
     }
 
 
@@ -152,6 +256,7 @@ def model_match(fixture: Fixture, strengths: dict[str, Any], odds: dict[str, Any
     model_probs = normalize_probs({"home": home_raw, "draw": draw_raw, "away": away_raw})
 
     key = f"{fixture.home}|{fixture.away}"
+    market_row = odds.get(key)
     market = market_probs(key, odds)
     if market:
         probs = normalize_probs({k: model_probs[k] * 0.72 + market[k] * 0.28 for k in model_probs})
@@ -160,13 +265,25 @@ def model_match(fixture: Fixture, strengths: dict[str, Any], odds: dict[str, Any
         probs = model_probs
         market_note = "no market odds snapshot; coefficient/form model only"
 
-    tempo = 2.25 + abs(strength_signal) * 0.18
+    target_total = total_goal_target(market_row, strength_signal)
+    tempo = target_total + abs(strength_signal) * 0.12
     home_share = 0.48 + (probs["home"] - probs["away"]) * 0.42
     home_xg = max(0.45, min(2.65, tempo * home_share))
     away_xg = max(0.35, min(2.35, tempo - home_xg))
     matrix = score_matrix(home_xg, away_xg)
     main_outcome = max(probs, key=probs.get)
-    scores = pick_scores(matrix, main_outcome)
+    if max(probs.values()) < 0.43:
+        main_outcome = "draw"
+    if market_row:
+        had = market_row.get("had") or {}
+        draw_odd = odds_float(had.get("draw"))
+        home_odd = odds_float(had.get("home"))
+        away_odd = odds_float(had.get("away"))
+        one_one = odds_float((market_row.get("crs") or {}).get("1-1"))
+        if draw_odd and home_odd and away_odd and one_one:
+            if draw_odd <= 3.15 and abs(home_odd - away_odd) <= 0.75 and one_one <= 6.5:
+                main_outcome = "draw"
+    scores = pick_scores(matrix, main_outcome, market_row, target_total)
     total_probs = {
         "0-1": sum(row["probability"] for row in matrix if row["total_goals"] <= 1),
         "2-3": sum(row["probability"] for row in matrix if 2 <= row["total_goals"] <= 3),
@@ -182,10 +299,12 @@ def model_match(fixture: Fixture, strengths: dict[str, Any], odds: dict[str, Any
         "away": fixture.away,
         "kickoff_cet": f"{fixture.date} {fixture.kickoff_cet}",
         "kickoff_bjt": fixture.kickoff_bjt,
+        "uefa_local_date": fixture.date,
         "second_round_path": fixture.second_round_path,
         "loser_path": fixture.loser_path,
         "probabilities_90min": probs,
         "expected_goals": {"home": round(home_xg, 2), "away": round(away_xg, 2)},
+        "market_snapshot": market_row,
         "direction_90min": main_outcome,
         "advance_pick_over_two_legs": advance_pick,
         "goals_range": max(total_probs, key=total_probs.get),
@@ -227,14 +346,18 @@ def render_index(predictions: list[dict[str, Any]]) -> str:
             f"<td>{item['confidence']:.0%}</td></tr>"
         )
         top_scores = "".join(
-            f"<span>{row['score']} <b>{row['probability']:.0%}</b></span>" for row in score["top_scores"][:5]
+            f"<span>{row['score']} <b>{row['probability']:.0%}</b></span>" for row in score["top_scores"][:8]
         )
+        tail_scores = " / ".join(score.get("tail_scores", [])[:3]) or "-"
+        lottery = ""
+        if item.get("market_snapshot") and item["market_snapshot"].get("match_num"):
+            lottery = f"<p class=\"lottery\">{item['market_snapshot']['match_num']} Sporttery</p>"
         risks = "".join(f"<li>{risk}</li>" for risk in item["risk_tags"])
         cards.append(
             f"""
             <article class="match-card">
               <div class="match-head">
-                <div><p>{item['round']}</p><h2>{item['home']} <small>vs</small> {item['away']}</h2></div>
+                <div><p>{item['round']} | UEFA {item['uefa_local_date']}</p><h2>{item['home']} <small>vs</small> {item['away']}</h2>{lottery}</div>
                 <time>{item['kickoff_bjt']} BJT</time>
               </div>
               <div class="metrics">
@@ -244,6 +367,7 @@ def render_index(predictions: list[dict[str, Any]]) -> str:
                 <div><small>两回合倾向</small><strong>{item['advance_pick_over_two_legs']}</strong><em>{item['second_round_path']}</em></div>
               </div>
               <div class="score-pool">{top_scores}</div>
+              <p class="tail">平局保护：{' / '.join(score['draw_protection'])}；尾部防线：{tail_scores}；冷门：{score['upset_score']}</p>
               <ul>{risks}</ul>
             </article>
             """
@@ -270,7 +394,7 @@ def render_index(predictions: list[dict[str, Any]]) -> str:
     <section class="grid">{''.join(cards)}</section>
     <section class="sources">
       <h2>数据与模型说明</h2>
-      <p>赛程以 UEFA 官方资格赛页面为准；模型沿用世界杯看板的“赛程优先、市场可选、比分矩阵前置、冷门防线独立展示”流程。没有实时盘口时，赔率维度降权，不编造盘口。</p>
+      <p>赛程以 UEFA 官方资格赛页面为准；只覆盖 UEFA 当地日期 2026-07-07 和 2026-07-08 的欧冠资格赛首回合。已开售的周二201/202/203 接入 Sporttery 胜平负、总进球、比分和半全场赔率；未开售场次只用欧战系数和资格赛首回合模型，赔率维度降权。</p>
       <p>以上仅为公开信息整理后的娱乐分析，不构成投注建议。</p>
     </section>
   </main>
@@ -284,17 +408,19 @@ def label(direction: str) -> str:
 
 def css() -> str:
     return """
-*{box-sizing:border-box}body{margin:0;font-family:Arial,'Microsoft YaHei',sans-serif;background:#f4f7f6;color:#15201d}header{padding:32px 5vw;background:#12332c;color:white}header p{margin:0 0 8px;color:#9ed8c7;text-transform:uppercase;letter-spacing:.08em}h1{margin:0;font-size:34px}header span{display:block;margin-top:12px;color:#c8ded7}main{max-width:1240px;margin:0 auto;padding:28px 20px}.summary,.sources{background:white;border:1px solid #dce6e2;border-radius:8px;padding:20px;margin-bottom:20px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{padding:12px 10px;border-bottom:1px solid #e6eeeb;text-align:left;white-space:nowrap}th{font-size:13px;color:#5b6d67;background:#f6faf8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}.match-card{background:white;border:1px solid #dce6e2;border-radius:8px;padding:18px}.match-head{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #e6eeeb;padding-bottom:14px}.match-head p{margin:0 0 6px;color:#65746f;font-size:13px}.match-head h2{font-size:20px;margin:0}.match-head small{color:#72817c}.match-head time{font-weight:700;color:#1f6f5b;white-space:nowrap}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.metrics div{background:#f6faf8;border:1px solid #e2ebe7;border-radius:8px;padding:12px;min-height:96px}.metrics small,.metrics em{display:block;color:#65746f;font-style:normal}.metrics strong{display:block;font-size:24px;margin:6px 0;color:#143b33}.score-pool{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.score-pool span{background:#eaf4f0;border:1px solid #d7e8e1;border-radius:999px;padding:7px 10px;font-size:13px}.match-card ul{margin:12px 0 0;padding-left:20px;color:#455550}.sources p{line-height:1.75}@media(max-width:640px){h1{font-size:26px}.metrics{grid-template-columns:1fr}.match-head{display:block}.match-head time{display:block;margin-top:10px}}"""
+*{box-sizing:border-box}body{margin:0;font-family:Arial,'Microsoft YaHei',sans-serif;background:#f4f7f6;color:#15201d}header{padding:32px 5vw;background:#12332c;color:white}header p{margin:0 0 8px;color:#9ed8c7;text-transform:uppercase;letter-spacing:.08em}h1{margin:0;font-size:34px}header span{display:block;margin-top:12px;color:#c8ded7}main{max-width:1240px;margin:0 auto;padding:28px 20px}.summary,.sources{background:white;border:1px solid #dce6e2;border-radius:8px;padding:20px;margin-bottom:20px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{padding:12px 10px;border-bottom:1px solid #e6eeeb;text-align:left;white-space:nowrap}th{font-size:13px;color:#5b6d67;background:#f6faf8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}.match-card{background:white;border:1px solid #dce6e2;border-radius:8px;padding:18px}.match-head{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #e6eeeb;padding-bottom:14px}.match-head p{margin:0 0 6px;color:#65746f;font-size:13px}.match-head h2{font-size:20px;margin:0}.lottery{margin-top:6px;color:#1f6f5b;font-weight:700}.match-head small{color:#72817c}.match-head time{font-weight:700;color:#1f6f5b;white-space:nowrap}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.metrics div{background:#f6faf8;border:1px solid #e2ebe7;border-radius:8px;padding:12px;min-height:96px}.metrics small,.metrics em{display:block;color:#65746f;font-style:normal}.metrics strong{display:block;font-size:24px;margin:6px 0;color:#143b33}.score-pool{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.score-pool span{background:#eaf4f0;border:1px solid #d7e8e1;border-radius:999px;padding:7px 10px;font-size:13px}.tail{margin:10px 0;padding:10px 12px;background:#fff8e8;border:1px solid #ead7a7;border-radius:8px;color:#5d4a1f}.match-card ul{margin:12px 0 0;padding-left:20px;color:#455550}.sources p{line-height:1.75}@media(max-width:640px){h1{font-size:26px}.metrics{grid-template-columns:1fr}.match-head{display:block}.match-head time{display:block;margin-top:10px}}"""
 
 
 def main() -> int:
     DATA_DIR.mkdir(exist_ok=True)
     strengths = read_json(DATA_DIR / "team_strength_overrides.json", {})
     odds = read_json(DATA_DIR / "market_odds.json", {})
+    odds.update(load_sporttery_ucl_odds())
     fixtures_payload = [fixture.__dict__ | {"kickoff_bjt": fixture.kickoff_bjt} for fixture in FIXTURES]
     predictions = [model_match(fixture, strengths, odds) for fixture in FIXTURES]
     write_json(DATA_DIR / f"fixtures_{OUT_DATE}.json", {"source": SOURCES[0], "matches": fixtures_payload})
     write_json(DATA_DIR / f"predictions_{OUT_DATE}.json", {"date_range": OUT_DATE, "matches": predictions})
+    write_json(DATA_DIR / "market_odds.json", odds)
     write_json(DATA_DIR / "sources.json", SOURCES)
     (ROOT / "index.html").write_text(render_index(predictions), encoding="utf-8")
     print(f"Generated {ROOT / 'index.html'}")

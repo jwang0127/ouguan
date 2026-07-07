@@ -8,93 +8,193 @@
       "away": "The New Saints",
       "kickoff_cet": "2026-07-07 18:00",
       "kickoff_bjt": "2026-07-08 00:00",
+      "uefa_local_date": "2026-07-07",
       "second_round_path": "Winner faces Vardar/KuPS Kuopio",
       "loser_path": "Conference League qualifying",
       "probabilities_90min": {
-        "home": 0.460203266020046,
-        "draw": 0.25673747411625425,
-        "away": 0.28305925986369984
+        "home": 0.5379435737566554,
+        "draw": 0.2334620924748142,
+        "away": 0.22859433376853056
       },
       "expected_goals": {
-        "home": 1.3,
-        "away": 1.04
+        "home": 1.9,
+        "away": 1.21
+      },
+      "market_snapshot": {
+        "lottery_id": "201",
+        "match_num": "周二201",
+        "updated_at": "2026-07-07 13:18:58",
+        "home": 1.2,
+        "draw": 5.1,
+        "away": 10.0,
+        "had": {
+          "home": "1.20",
+          "draw": "5.10",
+          "away": "10.00",
+          "updatedAt": "2026-07-07 09:25:00"
+        },
+        "hhad": {
+          "home": "1.70",
+          "draw": "3.85",
+          "away": "3.55",
+          "handicap": null,
+          "updatedAt": "2026-07-07 09:25:00"
+        },
+        "ttg": {
+          "s0": "18.00",
+          "s1": "6.10",
+          "s2": "4.00",
+          "s3": "3.40",
+          "s4": "4.40",
+          "s5": "7.80",
+          "s6": "13.00",
+          "s7": "17.00",
+          "updatedAt": "2026-07-07 12:52:44"
+        },
+        "crs": {
+          "0-0": "18.00",
+          "0-1": "22.00",
+          "0-2": "50.00",
+          "0-3": "150.0",
+          "0-4": "600.0",
+          "0-5": "1000",
+          "1-0": "7.25",
+          "1-1": "10.00",
+          "1-2": "22.00",
+          "1-3": "80.00",
+          "1-4": "300.0",
+          "1-5": "900.0",
+          "2-0": "6.25",
+          "2-1": "7.00",
+          "2-2": "20.00",
+          "2-3": "60.00",
+          "2-4": "300.0",
+          "2-5": "900.0",
+          "3-0": "8.00",
+          "3-1": "9.75",
+          "3-2": "23.00",
+          "3-3": "80.00",
+          "4-0": "12.00",
+          "4-1": "17.00",
+          "4-2": "40.00",
+          "5-0": "22.00",
+          "5-1": "30.00",
+          "5-2": "70.00",
+          "homeOther": "18.00",
+          "drawOther": "400.0",
+          "awayOther": "300.0",
+          "updatedAt": "2026-07-07 09:25:00"
+        },
+        "hafu": {
+          "aa": "17.00",
+          "ad": "22.00",
+          "ah": "25.00",
+          "da": "21.00",
+          "dd": "8.50",
+          "dh": "3.85",
+          "ha": "70.00",
+          "hd": "22.00",
+          "hh": "1.60",
+          "updatedAt": "2026-07-07 09:25:00"
+        }
       },
       "direction_90min": "home",
       "advance_pick_over_two_legs": "Sabah",
       "goals_range": "2-3",
       "total_goal_probabilities": {
-        "0-1": 0.3232485049977185,
-        "2-3": 0.47075979822857816,
-        "4+": 0.20599169677370324
+        "0-1": 0.18627186178221763,
+        "2-3": 0.44596966620336664,
+        "4+": 0.36775847201441564
       },
       "score_prediction": {
-        "main_score": "1-0",
+        "main_score": "2-1",
         "safe_scores": [
-          "1-0",
-          "2-1"
+          "2-1",
+          "2-0"
         ],
         "draw_protection": [
           "1-1",
-          "0-0"
+          "2-2"
         ],
-        "upset_score": "0-1",
+        "upset_score": "1-2",
+        "tail_scores": [
+          "3-0",
+          "1-2",
+          "3-1"
+        ],
         "top_scores": [
           {
-            "score": "1-1",
-            "probability": 0.13073217704936196,
-            "total_goals": 2,
-            "outcome": "draw"
-          },
-          {
-            "score": "1-0",
-            "probability": 0.12551322151765423,
-            "total_goals": 1,
-            "outcome": "home"
-          },
-          {
-            "score": "0-1",
-            "probability": 0.10088128112107685,
-            "total_goals": 1,
-            "outcome": "away"
-          },
-          {
-            "score": "0-0",
-            "probability": 0.09685400235898745,
-            "total_goals": 0,
-            "outcome": "draw"
-          },
-          {
             "score": "2-1",
-            "probability": 0.08470799501224298,
+            "probability": 0.0987943538094655,
             "total_goals": 3,
-            "outcome": "home"
+            "outcome": "home",
+            "rank_score": 1.0928490979017964,
+            "market_odds": "7.00"
           },
           {
             "score": "2-0",
-            "probability": 0.08132636954614146,
+            "probability": 0.08148167631099523,
             "total_goals": 2,
-            "outcome": "home"
+            "outcome": "home",
+            "rank_score": 0.8550413582500558,
+            "market_odds": "6.25"
+          },
+          {
+            "score": "1-1",
+            "probability": 0.10422179889421303,
+            "total_goals": 2,
+            "outcome": "draw",
+            "rank_score": 0.8335,
+            "market_odds": "10.00"
+          },
+          {
+            "score": "3-0",
+            "probability": 0.05149229587838034,
+            "total_goals": 3,
+            "outcome": "home",
+            "rank_score": 0.8166635645407146,
+            "market_odds": "8.00"
           },
           {
             "score": "1-2",
-            "probability": 0.06808407078317952,
+            "probability": 0.06318307219965981,
             "total_goals": 3,
-            "outcome": "away"
+            "outcome": "away",
+            "rank_score": 0.6960157751995023,
+            "market_odds": "22.00"
           },
           {
-            "score": "0-2",
-            "probability": 0.05253800892454999,
-            "total_goals": 2,
-            "outcome": "away"
+            "score": "3-1",
+            "probability": 0.06243303191326127,
+            "total_goals": 4,
+            "outcome": "home",
+            "rank_score": 0.6337700582290272,
+            "market_odds": "9.75"
+          },
+          {
+            "score": "1-0",
+            "probability": 0.08595801839471387,
+            "total_goals": 1,
+            "outcome": "home",
+            "rank_score": 0.6177202647739746,
+            "market_odds": "7.25"
+          },
+          {
+            "score": "2-2",
+            "probability": 0.059892756178561726,
+            "total_goals": 4,
+            "outcome": "draw",
+            "rank_score": 0.5028264791367115,
+            "market_odds": "20.00"
           }
         ]
       },
-      "confidence": 0.460203266020046,
+      "confidence": 0.5379435737566554,
       "risk_tags": [
         "实力接近，一球差或平局权重较高"
       ],
       "model_notes": [
-        "no market odds snapshot; coefficient/form model only",
+        "market odds blended",
         "first-leg model separates 90-minute result from two-leg advancement",
         "draw protection is raised when strength gap is narrow or away seeded side is stronger"
       ]
@@ -106,6 +206,7 @@
       "away": "Inter Escaldes",
       "kickoff_cet": "2026-07-07 18:00",
       "kickoff_bjt": "2026-07-08 00:00",
+      "uefa_local_date": "2026-07-07",
       "second_round_path": "Winner faces Mjallby",
       "loser_path": "Conference League third qualifying round",
       "probabilities_90min": {
@@ -114,76 +215,98 @@
         "away": 0.22361827585311148
       },
       "expected_goals": {
-        "home": 1.46,
-        "away": 0.94
+        "home": 1.74,
+        "away": 1.13
       },
+      "market_snapshot": null,
       "direction_90min": "home",
       "advance_pick_over_two_legs": "Lincoln Red Imps",
       "goals_range": "2-3",
       "total_goal_probabilities": {
-        "0-1": 0.30893527753946337,
-        "2-3": 0.4723670099572347,
-        "4+": 0.21869771250330192
+        "0-1": 0.2222358726532146,
+        "2-3": 0.46173006705479686,
+        "4+": 0.31603406029198855
       },
       "score_prediction": {
-        "main_score": "1-0",
+        "main_score": "2-1",
         "safe_scores": [
-          "1-0",
-          "2-0"
+          "2-1",
+          "3-0"
         ],
         "draw_protection": [
           "1-1",
-          "0-0"
+          "2-2"
         ],
-        "upset_score": "0-1",
+        "upset_score": "1-2",
+        "tail_scores": [
+          "1-2",
+          "3-0",
+          "3-1"
+        ],
         "top_scores": [
           {
-            "score": "1-0",
-            "probability": 0.13241555890269407,
-            "total_goals": 1,
-            "outcome": "home"
+            "score": "2-1",
+            "probability": 0.09799743656483349,
+            "total_goals": 3,
+            "outcome": "home",
+            "rank_score": 0.7252207167027677,
+            "market_odds": null
           },
           {
             "score": "1-1",
-            "probability": 0.1251225686589119,
+            "probability": 0.11266358896858307,
             "total_goals": 2,
-            "outcome": "draw"
-          },
-          {
-            "score": "2-0",
-            "probability": 0.09659559669363721,
-            "total_goals": 2,
-            "outcome": "home"
-          },
-          {
-            "score": "2-1",
-            "probability": 0.09127544587362144,
-            "total_goals": 3,
-            "outcome": "home"
-          },
-          {
-            "score": "0-0",
-            "probability": 0.09075921076984148,
-            "total_goals": 0,
-            "outcome": "draw"
-          },
-          {
-            "score": "0-1",
-            "probability": 0.08576050786692785,
-            "total_goals": 1,
-            "outcome": "away"
+            "outcome": "draw",
+            "rank_score": 0.6170875,
+            "market_odds": null
           },
           {
             "score": "1-2",
-            "probability": 0.05911562552595771,
+            "probability": 0.06346920255521556,
             "total_goals": 3,
-            "outcome": "away"
+            "outcome": "away",
+            "rank_score": 0.5658552832972323,
+            "market_odds": null
           },
           {
             "score": "3-0",
-            "probability": 0.04697690300607103,
+            "probability": 0.050436522421636536,
             "total_goals": 3,
-            "outcome": "home"
+            "outcome": "home",
+            "rank_score": 0.5057028087355451,
+            "market_odds": null
+          },
+          {
+            "score": "2-0",
+            "probability": 0.0869771674184043,
+            "total_goals": 2,
+            "outcome": "home",
+            "rank_score": 0.4985315465781929,
+            "market_odds": null
+          },
+          {
+            "score": "1-0",
+            "probability": 0.0999940425298347,
+            "total_goals": 1,
+            "outcome": "home",
+            "rank_score": 0.34861107289109344,
+            "market_odds": null
+          },
+          {
+            "score": "3-1",
+            "probability": 0.05682698176164413,
+            "total_goals": 4,
+            "outcome": "home",
+            "rank_score": 0.34519804217543304,
+            "market_odds": null
+          },
+          {
+            "score": "2-2",
+            "probability": 0.055207003506339024,
+            "total_goals": 4,
+            "outcome": "draw",
+            "rank_score": 0.3377210152098394,
+            "market_odds": null
           }
         ]
       },
@@ -204,6 +327,7 @@
       "away": "Riga",
       "kickoff_cet": "2026-07-07 18:00",
       "kickoff_bjt": "2026-07-08 00:00",
+      "uefa_local_date": "2026-07-07",
       "second_round_path": "Winner faces Floriana/Shamrock Rovers",
       "loser_path": "Conference League qualifying",
       "probabilities_90min": {
@@ -212,76 +336,98 @@
         "away": 0.4497614642058946
       },
       "expected_goals": {
-        "home": 0.96,
-        "away": 1.36
+        "home": 1.12,
+        "away": 1.59
       },
+      "market_snapshot": null,
       "direction_90min": "away",
       "advance_pick_over_two_legs": "Riga",
       "goals_range": "2-3",
       "total_goal_probabilities": {
-        "0-1": 0.3256623548089991,
-        "2-3": 0.47072651573960256,
-        "4+": 0.20361112945139834
+        "0-1": 0.24872651528060552,
+        "2-3": 0.4682955331408636,
+        "4+": 0.2829779515785309
       },
       "score_prediction": {
-        "main_score": "0-1",
+        "main_score": "1-2",
         "safe_scores": [
-          "0-1",
+          "1-2",
           "0-2"
         ],
         "draw_protection": [
           "1-1",
-          "0-0"
+          "2-2"
         ],
-        "upset_score": "1-0",
+        "upset_score": "2-1",
+        "tail_scores": [
+          "2-1",
+          "0-3",
+          "3-0"
+        ],
         "top_scores": [
           {
-            "score": "0-1",
-            "probability": 0.13348888365859865,
-            "total_goals": 1,
-            "outcome": "away"
+            "score": "1-2",
+            "probability": 0.09477686925902688,
+            "total_goals": 3,
+            "outcome": "away",
+            "rank_score": 0.6824966950756651,
+            "market_odds": null
           },
           {
             "score": "1-1",
-            "probability": 0.12861652884537791,
+            "probability": 0.11939765396379648,
             "total_goals": 2,
-            "outcome": "draw"
-          },
-          {
-            "score": "0-0",
-            "probability": 0.09787292024072822,
-            "total_goals": 0,
-            "outcome": "draw"
-          },
-          {
-            "score": "1-0",
-            "probability": 0.09430055090967222,
-            "total_goals": 1,
-            "outcome": "home"
-          },
-          {
-            "score": "0-2",
-            "probability": 0.09103274949082231,
-            "total_goals": 2,
-            "outcome": "away"
-          },
-          {
-            "score": "1-2",
-            "probability": 0.08771004693323181,
-            "total_goals": 3,
-            "outcome": "away"
+            "outcome": "draw",
+            "rank_score": 0.620275,
+            "market_odds": null
           },
           {
             "score": "2-1",
-            "probability": 0.061961007684134484,
+            "probability": 0.0669532229176336,
             "total_goals": 3,
-            "outcome": "home"
+            "outcome": "home",
+            "rank_score": 0.5613193049243347,
+            "market_odds": null
           },
           {
-            "score": "2-0",
-            "probability": 0.0454292866708966,
+            "score": "0-2",
+            "probability": 0.08450777532757814,
             "total_goals": 2,
-            "outcome": "home"
+            "outcome": "away",
+            "rank_score": 0.46832279416909867,
+            "market_odds": null
+          },
+          {
+            "score": "0-3",
+            "probability": 0.04472104829363835,
+            "total_goals": 3,
+            "outcome": "away",
+            "rank_score": 0.46449386136928006,
+            "market_odds": null
+          },
+          {
+            "score": "0-1",
+            "probability": 0.10646089277581218,
+            "total_goals": 1,
+            "outcome": "away",
+            "rank_score": 0.35393288946077933,
+            "market_odds": null
+          },
+          {
+            "score": "3-0",
+            "probability": 0.01576592155907769,
+            "total_goals": 3,
+            "outcome": "home",
+            "rank_score": 0.33838865408826424,
+            "market_odds": null
+          },
+          {
+            "score": "2-2",
+            "probability": 0.05314691406632788,
+            "total_goals": 4,
+            "outcome": "draw",
+            "rank_score": 0.31119014522697697,
+            "market_odds": null
           }
         ]
       },
@@ -302,6 +448,7 @@
       "away": "Drita",
       "kickoff_cet": "2026-07-07 18:00",
       "kickoff_bjt": "2026-07-08 00:00",
+      "uefa_local_date": "2026-07-07",
       "second_round_path": "Winner faces Klaksvik/Atert Bissen",
       "loser_path": "Conference League qualifying",
       "probabilities_90min": {
@@ -310,76 +457,98 @@
         "away": 0.4363958263021435
       },
       "expected_goals": {
-        "home": 0.98,
-        "away": 1.33
+        "home": 1.14,
+        "away": 1.54
       },
+      "market_snapshot": null,
       "direction_90min": "away",
       "advance_pick_over_two_legs": "Drita",
       "goals_range": "2-3",
       "total_goal_probabilities": {
-        "0-1": 0.32849922730674397,
-        "2-3": 0.47030649433321897,
-        "4+": 0.20119427836003703
+        "0-1": 0.2533767485186339,
+        "2-3": 0.4690129224210796,
+        "4+": 0.2776103290602865
       },
       "score_prediction": {
-        "main_score": "0-1",
+        "main_score": "1-2",
         "safe_scores": [
-          "0-1",
+          "1-2",
           "0-2"
         ],
         "draw_protection": [
           "1-1",
-          "0-0"
+          "2-2"
         ],
-        "upset_score": "1-0",
+        "upset_score": "2-1",
+        "tail_scores": [
+          "2-1",
+          "0-3",
+          "3-0"
+        ],
         "top_scores": [
           {
-            "score": "0-1",
-            "probability": 0.13196612874364474,
-            "total_goals": 1,
-            "outcome": "away"
+            "score": "1-2",
+            "probability": 0.09336792018160843,
+            "total_goals": 3,
+            "outcome": "away",
+            "rank_score": 0.6704735687860421,
+            "market_odds": null
           },
           {
             "score": "1-1",
-            "probability": 0.12973016514203695,
+            "probability": 0.1209908023852561,
             "total_goals": 2,
-            "outcome": "draw"
-          },
-          {
-            "score": "0-0",
-            "probability": 0.09910615011879007,
-            "total_goals": 0,
-            "outcome": "draw"
-          },
-          {
-            "score": "1-0",
-            "probability": 0.09742694844430917,
-            "total_goals": 1,
-            "outcome": "home"
-          },
-          {
-            "score": "0-2",
-            "probability": 0.08786063788528901,
-            "total_goals": 2,
-            "outcome": "away"
-          },
-          {
-            "score": "1-2",
-            "probability": 0.08637197416380352,
-            "total_goals": 3,
-            "outcome": "away"
+            "outcome": "draw",
+            "rank_score": 0.6208075000000001,
+            "market_odds": null
           },
           {
             "score": "2-1",
-            "probability": 0.06376604325672726,
+            "probability": 0.06893095700000985,
             "total_goals": 3,
-            "outcome": "home"
+            "outcome": "home",
+            "rank_score": 0.5654472312139577,
+            "market_odds": null
           },
           {
-            "score": "2-0",
-            "probability": 0.04788809913306498,
+            "score": "0-2",
+            "probability": 0.08194184493778126,
             "total_goals": 2,
-            "outcome": "home"
+            "outcome": "away",
+            "rank_score": 0.4529810415223485,
+            "market_odds": null
+          },
+          {
+            "score": "0-3",
+            "probability": 0.04215603989093975,
+            "total_goals": 3,
+            "outcome": "away",
+            "rank_score": 0.45037272453878674,
+            "market_odds": null
+          },
+          {
+            "score": "0-1",
+            "probability": 0.10618432485875685,
+            "total_goals": 1,
+            "outcome": "away",
+            "rank_score": 0.34717151972719,
+            "market_odds": null
+          },
+          {
+            "score": "3-0",
+            "probability": 0.01696327397995366,
+            "total_goals": 3,
+            "outcome": "home",
+            "rank_score": 0.34209806220536987,
+            "market_odds": null
+          },
+          {
+            "score": "2-2",
+            "probability": 0.053193630956555125,
+            "total_goals": 4,
+            "outcome": "draw",
+            "rank_score": 0.3078106061047281,
+            "market_odds": null
           }
         ]
       },
@@ -400,6 +569,7 @@
       "away": "KuPS Kuopio",
       "kickoff_cet": "2026-07-07 19:00",
       "kickoff_bjt": "2026-07-08 01:00",
+      "uefa_local_date": "2026-07-07",
       "second_round_path": "Winner faces Sabah/The New Saints",
       "loser_path": "Conference League qualifying",
       "probabilities_90min": {
@@ -408,76 +578,98 @@
         "away": 0.5091899516435174
       },
       "expected_goals": {
-        "home": 0.87,
-        "away": 1.51
+        "home": 1.04,
+        "away": 1.79
       },
+      "market_snapshot": null,
       "direction_90min": "away",
       "advance_pick_over_two_legs": "KuPS Kuopio",
       "goals_range": "2-3",
       "total_goal_probabilities": {
-        "0-1": 0.312945898725769,
-        "2-3": 0.47247354338413755,
-        "4+": 0.21458055789009348
+        "0-1": 0.22843667002841497,
+        "2-3": 0.4642805632864915,
+        "4+": 0.3072827666850936
       },
       "score_prediction": {
-        "main_score": "0-1",
+        "main_score": "1-2",
         "safe_scores": [
-          "0-1",
+          "1-2",
           "0-2"
         ],
         "draw_protection": [
           "1-1",
-          "0-0"
+          "2-2"
         ],
-        "upset_score": "1-0",
+        "upset_score": "2-1",
+        "tail_scores": [
+          "2-1",
+          "0-3",
+          "1-3"
+        ],
         "top_scores": [
           {
-            "score": "0-1",
-            "probability": 0.13974043006778386,
-            "total_goals": 1,
-            "outcome": "away"
+            "score": "1-2",
+            "probability": 0.09946035750516018,
+            "total_goals": 3,
+            "outcome": "away",
+            "rank_score": 0.7384964146356188,
+            "market_odds": null
           },
           {
             "score": "1-1",
-            "probability": 0.12217301704359491,
+            "probability": 0.11091168751058224,
             "total_goals": 2,
-            "outcome": "draw"
+            "outcome": "draw",
+            "rank_score": 0.617815,
+            "market_odds": null
           },
           {
             "score": "0-2",
-            "probability": 0.10565456744368361,
+            "probability": 0.09591583028679834,
             "total_goals": 2,
-            "outcome": "away"
-          },
-          {
-            "score": "0-0",
-            "probability": 0.09241147007647235,
-            "total_goals": 0,
-            "outcome": "draw"
-          },
-          {
-            "score": "1-2",
-            "probability": 0.09237224518895108,
-            "total_goals": 3,
-            "outcome": "away"
-          },
-          {
-            "score": "1-0",
-            "probability": 0.08079399858151279,
-            "total_goals": 1,
-            "outcome": "home"
+            "outcome": "away",
+            "rank_score": 0.5475082006771277,
+            "market_odds": null
           },
           {
             "score": "2-1",
-            "probability": 0.05340704220780722,
+            "probability": 0.05750519001044109,
             "total_goals": 3,
-            "outcome": "home"
+            "outcome": "home",
+            "rank_score": 0.541793185364381,
+            "market_odds": null
           },
           {
             "score": "0-3",
-            "probability": 0.0532553469137844,
+            "probability": 0.05734185449613702,
             "total_goals": 3,
-            "outcome": "away"
+            "outcome": "away",
+            "rank_score": 0.5410274007176548,
+            "market_odds": null
+          },
+          {
+            "score": "0-1",
+            "probability": 0.10695906251428354,
+            "total_goals": 1,
+            "outcome": "away",
+            "rank_score": 0.3892834543693448,
+            "market_odds": null
+          },
+          {
+            "score": "1-3",
+            "probability": 0.05946089744666107,
+            "total_goals": 4,
+            "outcome": "away",
+            "rank_score": 0.3609623531018872,
+            "market_odds": null
+          },
+          {
+            "score": "3-0",
+            "probability": 0.011082629505480342,
+            "total_goals": 3,
+            "outcome": "home",
+            "rank_score": 0.3241449644744376,
+            "market_odds": null
           }
         ]
       },
@@ -498,6 +690,7 @@
       "away": "Shamrock Rovers",
       "kickoff_cet": "2026-07-07 19:30",
       "kickoff_bjt": "2026-07-08 01:30",
+      "uefa_local_date": "2026-07-07",
       "second_round_path": "Winner faces Ararat-Armenia/Riga",
       "loser_path": "Conference League qualifying",
       "probabilities_90min": {
@@ -506,76 +699,98 @@
         "away": 0.5386331235666071
       },
       "expected_goals": {
-        "home": 0.83,
-        "away": 1.59
+        "home": 0.99,
+        "away": 1.9
       },
+      "market_snapshot": null,
       "direction_90min": "away",
       "advance_pick_over_two_legs": "Shamrock Rovers",
       "goals_range": "2-3",
       "total_goal_probabilities": {
-        "0-1": 0.30645345206281904,
-        "2-3": 0.47327966365697677,
-        "4+": 0.22026688428020422
+        "0-1": 0.21844188775946938,
+        "2-3": 0.4617598844810851,
+        "4+": 0.3197982277594455
       },
       "score_prediction": {
-        "main_score": "0-1",
+        "main_score": "1-2",
         "safe_scores": [
-          "0-1",
+          "1-2",
           "0-2"
         ],
         "draw_protection": [
           "1-1",
-          "0-0"
+          "2-2"
         ],
-        "upset_score": "1-0",
+        "upset_score": "2-1",
+        "tail_scores": [
+          "0-3",
+          "2-1",
+          "1-3"
+        ],
         "top_scores": [
           {
-            "score": "0-1",
-            "probability": 0.14246165884045114,
-            "total_goals": 1,
-            "outcome": "away"
+            "score": "1-2",
+            "probability": 0.10072167870715376,
+            "total_goals": 3,
+            "outcome": "away",
+            "rank_score": 0.764390620536295,
+            "market_odds": null
           },
           {
             "score": "1-1",
-            "probability": 0.11809198831187614,
+            "probability": 0.10589282452231003,
             "total_goals": 2,
-            "outcome": "draw"
+            "outcome": "draw",
+            "rank_score": 0.6126139205818053,
+            "market_odds": null
           },
           {
             "score": "0-2",
-            "probability": 0.11317305598310647,
+            "probability": 0.10148202879117288,
             "total_goals": 2,
-            "outcome": "away"
-          },
-          {
-            "score": "1-2",
-            "probability": 0.09381353069420705,
-            "total_goals": 3,
-            "outcome": "away"
-          },
-          {
-            "score": "0-0",
-            "probability": 0.08966500048652307,
-            "total_goals": 0,
-            "outcome": "draw"
-          },
-          {
-            "score": "1-0",
-            "probability": 0.07432679273584486,
-            "total_goals": 1,
-            "outcome": "home"
+            "outcome": "away",
+            "rank_score": 0.5911164397090974,
+            "market_odds": null
           },
           {
             "score": "0-3",
-            "probability": 0.059937252379836145,
+            "probability": 0.06435085250622835,
             "total_goals": 3,
-            "outcome": "away"
+            "outcome": "away",
+            "rank_score": 0.587125295130396,
+            "market_odds": null
+          },
+          {
+            "score": "2-1",
+            "probability": 0.0525497133629282,
+            "total_goals": 3,
+            "outcome": "home",
+            "rank_score": 0.5296085161922215,
+            "market_odds": null
+          },
+          {
+            "score": "0-1",
+            "probability": 0.10669221169551885,
+            "total_goals": 1,
+            "outcome": "away",
+            "rank_score": 0.40651,
+            "market_odds": null
           },
           {
             "score": "1-3",
-            "probability": 0.0496843106074783,
+            "probability": 0.06386870629085759,
             "total_goals": 4,
-            "outcome": "away"
+            "outcome": "away",
+            "rank_score": 0.39477539509544035,
+            "market_odds": null
+          },
+          {
+            "score": "2-2",
+            "probability": 0.049983512758022104,
+            "total_goals": 4,
+            "outcome": "draw",
+            "rank_score": 0.32710128353348356,
+            "market_odds": null
           }
         ]
       },
@@ -596,6 +811,7 @@
       "away": "Larne",
       "kickoff_cet": "2026-07-07 20:30",
       "kickoff_bjt": "2026-07-08 02:30",
+      "uefa_local_date": "2026-07-07",
       "second_round_path": "Winner faces Crvena Zvezda",
       "loser_path": "Conference League third qualifying round",
       "probabilities_90min": {
@@ -604,76 +820,98 @@
         "away": 0.5114462693514608
       },
       "expected_goals": {
-        "home": 0.87,
-        "away": 1.52
+        "home": 1.03,
+        "away": 1.8
       },
+      "market_snapshot": null,
       "direction_90min": "away",
       "advance_pick_over_two_legs": "Larne",
       "goals_range": "2-3",
       "total_goal_probabilities": {
-        "0-1": 0.3124548792749504,
-        "2-3": 0.4725365949356634,
-        "4+": 0.21500852578938617
+        "0-1": 0.22767197392179195,
+        "2-3": 0.4641006538247217,
+        "4+": 0.3082273722534863
       },
       "score_prediction": {
-        "main_score": "0-1",
+        "main_score": "1-2",
         "safe_scores": [
-          "0-1",
+          "1-2",
           "0-2"
         ],
         "draw_protection": [
           "1-1",
-          "0-0"
+          "2-2"
         ],
-        "upset_score": "1-0",
+        "upset_score": "2-1",
+        "tail_scores": [
+          "0-3",
+          "2-1",
+          "1-3"
+        ],
         "top_scores": [
           {
-            "score": "0-1",
-            "probability": 0.13995880935533786,
-            "total_goals": 1,
-            "outcome": "away"
+            "score": "1-2",
+            "probability": 0.09958328655803492,
+            "total_goals": 3,
+            "outcome": "away",
+            "rank_score": 0.7407159717852139,
+            "market_odds": null
           },
           {
             "score": "1-1",
-            "probability": 0.12188089883829259,
+            "probability": 0.11054570633654856,
             "total_goals": 2,
-            "outcome": "draw"
+            "outcome": "draw",
+            "rank_score": 0.6177175,
+            "market_odds": null
           },
           {
             "score": "0-2",
-            "probability": 0.10622495288677573,
+            "probability": 0.09634579790074445,
             "total_goals": 2,
-            "outcome": "away"
-          },
-          {
-            "score": "1-2",
-            "probability": 0.09250430749253678,
-            "total_goals": 3,
-            "outcome": "away"
-          },
-          {
-            "score": "0-0",
-            "probability": 0.09220276302237101,
-            "total_goals": 0,
-            "outcome": "draw"
-          },
-          {
-            "score": "1-0",
-            "probability": 0.08029330689724157,
-            "total_goals": 1,
-            "outcome": "home"
+            "outcome": "away",
+            "rank_score": 0.5509220302226554,
+            "market_odds": null
           },
           {
             "score": "0-3",
-            "probability": 0.053747911821445116,
+            "probability": 0.05786102128533626,
             "total_goals": 3,
-            "outcome": "away"
+            "outcome": "away",
+            "rank_score": 0.5444570788730582,
+            "market_odds": null
           },
           {
             "score": "2-1",
-            "probability": 0.053069019270931515,
+            "probability": 0.057130175844378114,
             "total_goals": 3,
-            "outcome": "home"
+            "outcome": "home",
+            "rank_score": 0.5410192282147862,
+            "market_odds": null
+          },
+          {
+            "score": "0-1",
+            "probability": 0.10695182544803052,
+            "total_goals": 1,
+            "outcome": "away",
+            "rank_score": 0.3908121119577011,
+            "market_odds": null
+          },
+          {
+            "score": "1-3",
+            "probability": 0.05980531365918219,
+            "total_goals": 4,
+            "outcome": "away",
+            "rank_score": 0.36360290703685727,
+            "market_odds": null
+          },
+          {
+            "score": "2-2",
+            "probability": 0.05146478195092654,
+            "total_goals": 4,
+            "outcome": "draw",
+            "rank_score": 0.32436957421894563,
+            "market_odds": null
           }
         ]
       },
@@ -694,6 +932,7 @@
       "away": "Levski Sofia",
       "kickoff_cet": "2026-07-07 20:30",
       "kickoff_bjt": "2026-07-08 02:30",
+      "uefa_local_date": "2026-07-07",
       "second_round_path": "Winner faces Vitebsk/Universitatea Craiova",
       "loser_path": "Conference League qualifying",
       "probabilities_90min": {
@@ -702,76 +941,98 @@
         "away": 0.3384415255574294
       },
       "expected_goals": {
-        "home": 1.15,
-        "away": 1.13
+        "home": 1.32,
+        "away": 1.29
       },
-      "direction_90min": "home",
+      "market_snapshot": null,
+      "direction_90min": "draw",
       "advance_pick_over_two_legs": "Borac",
       "goals_range": "2-3",
       "total_goal_probabilities": {
-        "0-1": 0.3363004709589268,
-        "2-3": 0.46899293471589365,
-        "4+": 0.19470659432517962
+        "0-1": 0.26640165777031016,
+        "2-3": 0.47047212970696806,
+        "4+": 0.26312621252272184
       },
       "score_prediction": {
-        "main_score": "1-0",
+        "main_score": "1-1",
         "safe_scores": [
-          "1-0",
-          "2-1"
+          "1-1",
+          "2-2"
         ],
         "draw_protection": [
           "1-1",
-          "0-0"
+          "2-2"
         ],
-        "upset_score": "0-1",
+        "upset_score": "2-1",
+        "tail_scores": [
+          "2-1",
+          "1-2",
+          "3-0"
+        ],
         "top_scores": [
           {
             "score": "1-1",
-            "probability": 0.13322253756238062,
+            "probability": 0.12574669495808177,
             "total_goals": 2,
-            "outcome": "draw"
-          },
-          {
-            "score": "1-0",
-            "probability": 0.11820794691980642,
-            "total_goals": 1,
-            "outcome": "home"
-          },
-          {
-            "score": "0-1",
-            "probability": 0.11555814139130188,
-            "total_goals": 1,
-            "outcome": "away"
-          },
-          {
-            "score": "0-0",
-            "probability": 0.10253438264781846,
-            "total_goals": 0,
-            "outcome": "draw"
+            "outcome": "draw",
+            "rank_score": 0.622255,
+            "market_odds": null
           },
           {
             "score": "2-1",
-            "probability": 0.07679357032258319,
+            "probability": 0.08302492159107058,
             "total_goals": 3,
-            "outcome": "home"
+            "outcome": "home",
+            "rank_score": 0.6110777551213064,
+            "market_odds": null
           },
           {
             "score": "1-2",
-            "probability": 0.07507212914627694,
+            "probability": 0.08116379548264638,
             "total_goals": 3,
-            "outcome": "away"
+            "outcome": "away",
+            "rank_score": 0.6033814448786936,
+            "market_odds": null
+          },
+          {
+            "score": "3-0",
+            "probability": 0.028309574748251867,
+            "total_goals": 3,
+            "outcome": "home",
+            "rank_score": 0.3848135151923736,
+            "market_odds": null
+          },
+          {
+            "score": "0-3",
+            "probability": 0.026448129753919372,
+            "total_goals": 3,
+            "outcome": "away",
+            "rank_score": 0.37711588626164455,
+            "market_odds": null
           },
           {
             "score": "2-0",
-            "probability": 0.06813869823057382,
+            "probability": 0.06431506453800086,
             "total_goals": 2,
-            "outcome": "home"
+            "outcome": "home",
+            "rank_score": 0.36821692902651715,
+            "market_odds": null
           },
           {
             "score": "0-2",
-            "probability": 0.06511807891641039,
+            "probability": 0.06146394863499724,
             "total_goals": 2,
-            "outcome": "away"
+            "outcome": "away",
+            "rank_score": 0.35642671640855444,
+            "market_odds": null
+          },
+          {
+            "score": "2-2",
+            "probability": 0.053588825998383105,
+            "total_goals": 4,
+            "outcome": "draw",
+            "rank_score": 0.29935074103715836,
+            "market_odds": null
           }
         ]
       },
@@ -794,93 +1055,193 @@
       "away": "Atert Bissen",
       "kickoff_cet": "2026-07-07 20:45",
       "kickoff_bjt": "2026-07-08 02:45",
+      "uefa_local_date": "2026-07-07",
       "second_round_path": "Winner faces Kauno Zalgiris/Drita",
       "loser_path": "Conference League qualifying",
       "probabilities_90min": {
-        "home": 0.6110429827269225,
-        "draw": 0.2409636725213669,
-        "away": 0.14799334475171066
+        "home": 0.6222058875091416,
+        "draw": 0.23250972953115326,
+        "away": 0.14528438295970514
       },
       "expected_goals": {
-        "home": 1.69,
-        "away": 0.82
+        "home": 2.19,
+        "away": 1.03
+      },
+      "market_snapshot": {
+        "lottery_id": "202",
+        "match_num": "周二202",
+        "updated_at": "2026-07-07 13:18:58",
+        "home": 1.36,
+        "draw": 4.2,
+        "away": 6.4,
+        "had": {
+          "home": "1.36",
+          "draw": "4.20",
+          "away": "6.40",
+          "updatedAt": "2026-07-07 13:18:51"
+        },
+        "hhad": {
+          "home": "2.20",
+          "draw": "3.35",
+          "away": "2.66",
+          "handicap": null,
+          "updatedAt": "2026-07-07 13:18:58"
+        },
+        "ttg": {
+          "s0": "14.00",
+          "s1": "5.40",
+          "s2": "3.70",
+          "s3": "3.50",
+          "s4": "4.90",
+          "s5": "8.50",
+          "s6": "14.00",
+          "s7": "21.00",
+          "updatedAt": "2026-07-07 09:24:59"
+        },
+        "crs": {
+          "0-0": "14.00",
+          "0-1": "17.00",
+          "0-2": "30.00",
+          "0-3": "80.00",
+          "0-4": "300.0",
+          "0-5": "900.0",
+          "1-0": "7.00",
+          "1-1": "7.50",
+          "1-2": "16.00",
+          "1-3": "50.00",
+          "1-4": "200.0",
+          "1-5": "600.0",
+          "2-0": "7.00",
+          "2-1": "6.80",
+          "2-2": "16.00",
+          "2-3": "50.00",
+          "2-4": "200.0",
+          "2-5": "600.0",
+          "3-0": "10.00",
+          "3-1": "10.50",
+          "3-2": "21.00",
+          "3-3": "60.00",
+          "4-0": "18.00",
+          "4-1": "21.00",
+          "4-2": "45.00",
+          "5-0": "45.00",
+          "5-1": "45.00",
+          "5-2": "80.00",
+          "homeOther": "29.00",
+          "drawOther": "400.0",
+          "awayOther": "200.0",
+          "updatedAt": "2026-07-07 09:25:00"
+        },
+        "hafu": {
+          "aa": "11.00",
+          "ad": "19.00",
+          "ah": "22.00",
+          "da": "13.50",
+          "dd": "6.75",
+          "dh": "4.15",
+          "ha": "45.00",
+          "hd": "19.00",
+          "hh": "1.90",
+          "updatedAt": "2026-07-07 09:25:00"
+        }
       },
       "direction_90min": "home",
       "advance_pick_over_two_legs": "Klaksvik",
       "goals_range": "2-3",
       "total_goal_probabilities": {
-        "0-1": 0.28852699440337237,
-        "2-3": 0.4740153150143887,
-        "4+": 0.23745769058223892
+        "0-1": 0.1729379023860928,
+        "2-3": 0.4405208595385575,
+        "4+": 0.3865412380753496
       },
       "score_prediction": {
-        "main_score": "1-0",
+        "main_score": "2-1",
         "safe_scores": [
-          "1-0",
+          "2-1",
           "2-0"
         ],
         "draw_protection": [
           "1-1",
-          "0-0"
+          "2-2"
         ],
-        "upset_score": "0-1",
+        "upset_score": "1-2",
+        "tail_scores": [
+          "3-0",
+          "3-1",
+          "1-2"
+        ],
         "top_scores": [
           {
-            "score": "1-0",
-            "probability": 0.13908735626852423,
-            "total_goals": 1,
-            "outcome": "home"
+            "score": "2-1",
+            "probability": 0.10122939267384705,
+            "total_goals": 3,
+            "outcome": "home",
+            "rank_score": 1.1584999999999999,
+            "market_odds": "6.80"
           },
           {
             "score": "2-0",
-            "probability": 0.11751048429977308,
+            "probability": 0.09833227715936135,
             "total_goals": 2,
-            "outcome": "home"
-          },
-          {
-            "score": "1-1",
-            "probability": 0.11342623981861152,
-            "total_goals": 2,
-            "outcome": "draw"
-          },
-          {
-            "score": "2-1",
-            "probability": 0.09583022304093917,
-            "total_goals": 3,
-            "outcome": "home"
-          },
-          {
-            "score": "0-0",
-            "probability": 0.08231304972081009,
-            "total_goals": 0,
-            "outcome": "draw"
-          },
-          {
-            "score": "0-1",
-            "probability": 0.06712658841403804,
-            "total_goals": 1,
-            "outcome": "away"
+            "outcome": "home",
+            "rank_score": 0.9433322437723135,
+            "market_odds": "7.00"
           },
           {
             "score": "3-0",
-            "probability": 0.06618724754874145,
+            "probability": 0.07180542431454734,
             "total_goals": 3,
-            "outcome": "home"
+            "outcome": "home",
+            "rank_score": 0.8921535479400463,
+            "market_odds": "10.00"
+          },
+          {
+            "score": "1-1",
+            "probability": 0.09241749995073756,
+            "total_goals": 2,
+            "outcome": "draw",
+            "rank_score": 0.8896346467761556,
+            "market_odds": "7.50"
           },
           {
             "score": "3-1",
-            "probability": 0.05397593868204316,
+            "probability": 0.07392099221163533,
             "total_goals": 4,
-            "outcome": "home"
+            "outcome": "home",
+            "rank_score": 0.7043637557350028,
+            "market_odds": "10.50"
+          },
+          {
+            "score": "1-0",
+            "probability": 0.0897725747383547,
+            "total_goals": 1,
+            "outcome": "home",
+            "rank_score": 0.6893623537892295,
+            "market_odds": "7.00"
+          },
+          {
+            "score": "1-2",
+            "probability": 0.04757017564683647,
+            "total_goals": 3,
+            "outcome": "away",
+            "rank_score": 0.6758607600813525,
+            "market_odds": "16.00"
+          },
+          {
+            "score": "2-2",
+            "probability": 0.05210593223885466,
+            "total_goals": 4,
+            "outcome": "draw",
+            "rank_score": 0.5121602521117815,
+            "market_odds": "16.00"
           }
         ]
       },
-      "confidence": 0.6110429827269225,
+      "confidence": 0.6222058875091416,
       "risk_tags": [
         "晚场节奏波动，比分尾部风险上升"
       ],
       "model_notes": [
-        "no market odds snapshot; coefficient/form model only",
+        "market odds blended",
         "first-leg model separates 90-minute result from two-leg advancement",
         "draw protection is raised when strength gap is narrow or away seeded side is stronger"
       ]
@@ -892,95 +1253,195 @@
       "away": "Gyori ETO",
       "kickoff_cet": "2026-07-07 21:00",
       "kickoff_bjt": "2026-07-08 03:00",
+      "uefa_local_date": "2026-07-07",
       "second_round_path": "Winner faces Hapoel Beer-Sheva",
       "loser_path": "Conference League qualifying",
       "probabilities_90min": {
-        "home": 0.411830503731103,
-        "draw": 0.26095632251866085,
-        "away": 0.327213173750236
+        "home": 0.40683753872622075,
+        "draw": 0.2679592122423422,
+        "away": 0.325203249031437
       },
       "expected_goals": {
-        "home": 1.18,
-        "away": 1.11
+        "home": 1.12,
+        "away": 1.06
       },
-      "direction_90min": "home",
+      "market_snapshot": {
+        "lottery_id": "203",
+        "match_num": "周二203",
+        "updated_at": "2026-07-07 13:18:58",
+        "home": 2.25,
+        "draw": 3.1,
+        "away": 2.77,
+        "had": {
+          "home": "2.25",
+          "draw": "3.10",
+          "away": "2.77",
+          "updatedAt": "2026-07-07 12:30:19"
+        },
+        "hhad": {
+          "home": "4.80",
+          "draw": "3.95",
+          "away": "1.50",
+          "handicap": null,
+          "updatedAt": "2026-07-07 12:30:26"
+        },
+        "ttg": {
+          "s0": "11.00",
+          "s1": "4.50",
+          "s2": "3.30",
+          "s3": "3.55",
+          "s4": "5.60",
+          "s5": "10.50",
+          "s6": "20.00",
+          "s7": "32.00",
+          "updatedAt": "2026-07-07 09:24:59"
+        },
+        "crs": {
+          "0-0": "11.00",
+          "0-1": "9.50",
+          "0-2": "14.50",
+          "0-3": "29.00",
+          "0-4": "80.00",
+          "0-5": "250.0",
+          "1-0": "8.25",
+          "1-1": "6.00",
+          "1-2": "8.75",
+          "1-3": "22.00",
+          "1-4": "65.00",
+          "1-5": "200.0",
+          "2-0": "12.00",
+          "2-1": "8.00",
+          "2-2": "11.50",
+          "2-3": "27.00",
+          "2-4": "80.00",
+          "2-5": "250.0",
+          "3-0": "22.00",
+          "3-1": "18.00",
+          "3-2": "23.00",
+          "3-3": "45.00",
+          "4-0": "60.00",
+          "4-1": "40.00",
+          "4-2": "65.00",
+          "5-0": "150.0",
+          "5-1": "120.0",
+          "5-2": "200.0",
+          "homeOther": "65.00",
+          "drawOther": "200.0",
+          "awayOther": "80.00",
+          "updatedAt": "2026-07-07 13:07:47"
+        },
+        "hafu": {
+          "aa": "4.20",
+          "ad": "14.00",
+          "ah": "27.00",
+          "da": "6.30",
+          "dd": "5.20",
+          "dh": "5.30",
+          "ha": "28.00",
+          "hd": "14.00",
+          "hh": "3.85",
+          "updatedAt": "2026-07-07 12:30:37"
+        }
+      },
+      "direction_90min": "draw",
       "advance_pick_over_two_legs": "Vikingur Reykjavik",
       "goals_range": "2-3",
       "total_goal_probabilities": {
-        "0-1": 0.3336426169031258,
-        "2-3": 0.4693772262533664,
-        "4+": 0.1969801568435077
+        "0-1": 0.3607318526537188,
+        "2-3": 0.46453530511413776,
+        "4+": 0.17473284223214341
       },
       "score_prediction": {
-        "main_score": "1-0",
+        "main_score": "1-1",
         "safe_scores": [
-          "1-0",
-          "2-1"
+          "1-1",
+          "0-0"
         ],
         "draw_protection": [
           "1-1",
           "0-0"
         ],
-        "upset_score": "0-1",
+        "upset_score": "1-0",
+        "tail_scores": [
+          "2-1",
+          "1-2",
+          "2-2"
+        ],
         "top_scores": [
           {
             "score": "1-1",
-            "probability": 0.1329299993534442,
+            "probability": 0.13447042726151126,
             "total_goals": 2,
-            "outcome": "draw"
+            "outcome": "draw",
+            "rank_score": 0.9955,
+            "market_odds": "6.00"
           },
           {
             "score": "1-0",
-            "probability": 0.11974669129934229,
+            "probability": 0.12713596227857155,
             "total_goals": 1,
-            "outcome": "home"
+            "outcome": "home",
+            "rank_score": 0.8389556498563288,
+            "market_odds": "8.25"
           },
           {
             "score": "0-1",
-            "probability": 0.11252793116277794,
+            "probability": 0.12007252284817131,
             "total_goals": 1,
-            "outcome": "away"
+            "outcome": "away",
+            "rank_score": 0.7771914187004593,
+            "market_odds": "9.50"
           },
           {
             "score": "0-0",
-            "probability": 0.1013679944410056,
+            "probability": 0.11352336752697596,
             "total_goals": 0,
-            "outcome": "draw"
+            "outcome": "draw",
+            "rank_score": 0.6908609112010605,
+            "market_odds": "11.00"
           },
           {
             "score": "2-1",
-            "probability": 0.07851554963072002,
+            "probability": 0.07529739268807566,
             "total_goals": 3,
-            "outcome": "home"
+            "outcome": "home",
+            "rank_score": 0.6556766177529383,
+            "market_odds": "8.00"
           },
           {
             "score": "1-2",
-            "probability": 0.073782350628521,
+            "probability": 0.07111400851425777,
             "total_goals": 3,
-            "outcome": "away"
+            "outcome": "away",
+            "rank_score": 0.6163565251042046,
+            "market_odds": "8.75"
           },
           {
             "score": "2-0",
-            "probability": 0.07072878454493436,
+            "probability": 0.07119042209815307,
             "total_goals": 2,
-            "outcome": "home"
+            "outcome": "home",
+            "rank_score": 0.5707948751999343,
+            "market_odds": "12.00"
           },
           {
             "score": "0-2",
-            "probability": 0.062458251056472576,
+            "probability": 0.06349974924633332,
             "total_goals": 2,
-            "outcome": "away"
+            "outcome": "away",
+            "rank_score": 0.5100203970803343,
+            "market_odds": "14.50"
           }
         ]
       },
-      "confidence": 0.411830503731103,
+      "confidence": 0.40683753872622075,
       "risk_tags": [
         "方向分歧大，优先防平",
         "晚场节奏波动，比分尾部风险上升",
         "实力接近，一球差或平局权重较高"
       ],
       "model_notes": [
-        "no market odds snapshot; coefficient/form model only",
+        "market odds blended",
         "first-leg model separates 90-minute result from two-leg advancement",
         "draw protection is raised when strength gap is narrow or away seeded side is stronger"
       ]
@@ -992,6 +1453,7 @@
       "away": "Sutjeska",
       "kickoff_cet": "2026-07-08 17:00",
       "kickoff_bjt": "2026-07-08 23:00",
+      "uefa_local_date": "2026-07-08",
       "second_round_path": "Winner faces Omonoia",
       "loser_path": "Conference League qualifying",
       "probabilities_90min": {
@@ -1000,76 +1462,98 @@
         "away": 0.14285197423639906
       },
       "expected_goals": {
-        "home": 1.71,
-        "away": 0.81
+        "home": 2.1,
+        "away": 0.99
       },
+      "market_snapshot": null,
       "direction_90min": "home",
       "advance_pick_over_two_legs": "Kairat Almaty",
       "goals_range": "2-3",
       "total_goal_probabilities": {
-        "0-1": 0.28696415128748604,
-        "2-3": 0.4741038451050832,
-        "4+": 0.23893200360743075
+        "0-1": 0.18990341751807652,
+        "2-3": 0.4503134953598405,
+        "4+": 0.35978308712208296
       },
       "score_prediction": {
-        "main_score": "1-0",
+        "main_score": "2-1",
         "safe_scores": [
-          "1-0",
-          "2-0"
+          "2-1",
+          "3-0"
         ],
         "draw_protection": [
           "1-1",
-          "0-0"
+          "2-2"
         ],
-        "upset_score": "0-1",
+        "upset_score": "1-2",
+        "tail_scores": [
+          "3-0",
+          "1-2",
+          "3-1"
+        ],
         "top_scores": [
           {
-            "score": "1-0",
-            "probability": 0.13941498380567222,
-            "total_goals": 1,
-            "outcome": "home"
-          },
-          {
-            "score": "2-0",
-            "probability": 0.11898204895985304,
-            "total_goals": 2,
-            "outcome": "home"
-          },
-          {
-            "score": "1-1",
-            "probability": 0.11243315747844214,
-            "total_goals": 2,
-            "outcome": "draw"
-          },
-          {
             "score": "2-1",
-            "probability": 0.09595473228657789,
+            "probability": 0.10146196570720578,
             "total_goals": 3,
-            "outcome": "home"
-          },
-          {
-            "score": "0-0",
-            "probability": 0.08167844594815363,
-            "total_goals": 0,
-            "outcome": "draw"
+            "outcome": "home",
+            "rank_score": 0.7932704525206928,
+            "market_odds": null
           },
           {
             "score": "3-0",
-            "probability": 0.06769587021539304,
+            "probability": 0.07158121229289735,
             "total_goals": 3,
-            "outcome": "home"
+            "outcome": "home",
+            "rank_score": 0.6413669158264357,
+            "market_odds": null
           },
           {
-            "score": "0-1",
-            "probability": 0.06587072153366019,
-            "total_goals": 1,
-            "outcome": "away"
+            "score": "2-0",
+            "probability": 0.10228854517531334,
+            "total_goals": 2,
+            "outcome": "home",
+            "rank_score": 0.6125275,
+            "market_odds": null
+          },
+          {
+            "score": "1-1",
+            "probability": 0.09665848090931171,
+            "total_goals": 2,
+            "outcome": "draw",
+            "rank_score": 0.5839061777072335,
+            "market_odds": null
+          },
+          {
+            "score": "1-2",
+            "probability": 0.047938698602676404,
+            "total_goals": 3,
+            "outcome": "away",
+            "rank_score": 0.5211764575708813,
+            "market_odds": null
           },
           {
             "score": "3-1",
-            "probability": 0.054594278382420154,
+            "probability": 0.07100277449927979,
             "total_goals": 4,
-            "outcome": "home"
+            "outcome": "home",
+            "rank_score": 0.44842633580190205,
+            "market_odds": null
+          },
+          {
+            "score": "1-0",
+            "probability": 0.09744592786227795,
+            "total_goals": 1,
+            "outcome": "home",
+            "rank_score": 0.3779092888556094,
+            "market_odds": null
+          },
+          {
+            "score": "2-2",
+            "probability": 0.05032103285625143,
+            "total_goals": 4,
+            "outcome": "draw",
+            "rank_score": 0.34328743060051814,
+            "market_odds": null
           }
         ]
       },
@@ -1090,6 +1574,7 @@
       "away": "Iberia Tbilisi",
       "kickoff_cet": "2026-07-08 18:00",
       "kickoff_bjt": "2026-07-09 00:00",
+      "uefa_local_date": "2026-07-08",
       "second_round_path": "Winner faces Slovan Bratislava",
       "loser_path": "Conference League qualifying",
       "probabilities_90min": {
@@ -1098,76 +1583,98 @@
         "away": 0.2852604974533919
       },
       "expected_goals": {
-        "home": 1.29,
-        "away": 1.05
+        "home": 1.51,
+        "away": 1.22
       },
+      "market_snapshot": null,
       "direction_90min": "home",
       "advance_pick_over_two_legs": "Flora Tallinn",
       "goals_range": "2-3",
       "total_goal_probabilities": {
-        "0-1": 0.3237675818834657,
-        "2-3": 0.4706951342042555,
-        "4+": 0.2055372839122787
+        "0-1": 0.24566926563429226,
+        "2-3": 0.46728795279370544,
+        "4+": 0.28704278157200225
       },
       "score_prediction": {
-        "main_score": "1-0",
+        "main_score": "2-1",
         "safe_scores": [
-          "1-0",
-          "2-1"
+          "2-1",
+          "3-0"
         ],
         "draw_protection": [
           "1-1",
-          "0-0"
+          "2-2"
         ],
-        "upset_score": "0-1",
+        "upset_score": "1-2",
+        "tail_scores": [
+          "1-2",
+          "3-0",
+          "0-3"
+        ],
         "top_scores": [
           {
-            "score": "1-1",
-            "probability": 0.13088132119527376,
-            "total_goals": 2,
-            "outcome": "draw"
-          },
-          {
-            "score": "1-0",
-            "probability": 0.12523731824955156,
-            "total_goals": 1,
-            "outcome": "home"
-          },
-          {
-            "score": "0-1",
-            "probability": 0.10145260515976741,
-            "total_goals": 1,
-            "outcome": "away"
-          },
-          {
-            "score": "0-0",
-            "probability": 0.09707765847414673,
-            "total_goals": 0,
-            "outcome": "draw"
-          },
-          {
             "score": "2-1",
-            "probability": 0.08442326449303225,
+            "probability": 0.09114477246537576,
             "total_goals": 3,
-            "outcome": "home"
+            "outcome": "home",
+            "rank_score": 0.6614674813664373,
+            "market_odds": null
           },
           {
-            "score": "2-0",
-            "probability": 0.08078267507099204,
+            "score": "1-1",
+            "probability": 0.12108549368517077,
             "total_goals": 2,
-            "outcome": "home"
+            "outcome": "draw",
+            "rank_score": 0.6199525,
+            "market_odds": null
           },
           {
             "score": "1-2",
-            "probability": 0.06838983969493358,
+            "probability": 0.07383481810813783,
             "total_goals": 3,
-            "outcome": "away"
+            "outcome": "away",
+            "rank_score": 0.5871301186335628,
+            "market_odds": null
           },
           {
-            "score": "0-2",
-            "probability": 0.053012357608752746,
+            "score": "3-0",
+            "probability": 0.037504300187111456,
+            "total_goals": 3,
+            "outcome": "home",
+            "rank_score": 0.4311092052774702,
+            "market_odds": null
+          },
+          {
+            "score": "2-0",
+            "probability": 0.07473648648141112,
             "total_goals": 2,
-            "outcome": "away"
+            "outcome": "home",
+            "rank_score": 0.42090732115619683,
+            "market_odds": null
+          },
+          {
+            "score": "0-3",
+            "probability": 0.019937440248818637,
+            "total_goals": 3,
+            "outcome": "away",
+            "rank_score": 0.355668565033122,
+            "market_odds": null
+          },
+          {
+            "score": "2-2",
+            "probability": 0.05557773678477229,
+            "total_goals": 4,
+            "outcome": "draw",
+            "rank_score": 0.31872533207148124,
+            "market_odds": null
+          },
+          {
+            "score": "1-0",
+            "probability": 0.09928714634001086,
+            "total_goals": 1,
+            "outcome": "home",
+            "rank_score": 0.31633979484016334,
+            "market_odds": null
           }
         ]
       },
@@ -1188,6 +1695,7 @@
       "away": "Universitatea Craiova",
       "kickoff_cet": "2026-07-08 19:00",
       "kickoff_bjt": "2026-07-09 01:00",
+      "uefa_local_date": "2026-07-08",
       "second_round_path": "Winner faces Borac/Levski Sofia",
       "loser_path": "Conference League qualifying",
       "probabilities_90min": {
@@ -1196,76 +1704,98 @@
         "away": 0.49316120559963006
       },
       "expected_goals": {
-        "home": 0.9,
-        "away": 1.47
+        "home": 1.06,
+        "away": 1.74
       },
+      "market_snapshot": null,
       "direction_90min": "away",
       "advance_pick_over_two_legs": "Universitatea Craiova",
       "goals_range": "2-3",
       "total_goal_probabilities": {
-        "0-1": 0.316410439418757,
-        "2-3": 0.47201928194928167,
-        "4+": 0.2115702786319613
+        "0-1": 0.23387250114907912,
+        "2-3": 0.46549885446104394,
+        "4+": 0.30062864438987696
       },
       "score_prediction": {
-        "main_score": "0-1",
+        "main_score": "1-2",
         "safe_scores": [
-          "0-1",
+          "1-2",
           "0-2"
         ],
         "draw_protection": [
           "1-1",
-          "0-0"
+          "2-2"
         ],
-        "upset_score": "1-0",
+        "upset_score": "2-1",
+        "tail_scores": [
+          "2-1",
+          "0-3",
+          "1-3"
+        ],
         "top_scores": [
           {
-            "score": "0-1",
-            "probability": 0.13814601998343606,
-            "total_goals": 1,
-            "outcome": "away"
+            "score": "1-2",
+            "probability": 0.09846662295052427,
+            "total_goals": 3,
+            "outcome": "away",
+            "rank_score": 0.7229414965583484,
+            "market_odds": null
           },
           {
             "score": "1-1",
-            "probability": 0.12414889769049421,
+            "probability": 0.11342095903240096,
             "total_goals": 2,
-            "outcome": "draw"
-          },
-          {
-            "score": "0-2",
-            "probability": 0.1016327292157241,
-            "total_goals": 2,
-            "outcome": "away"
-          },
-          {
-            "score": "0-0",
-            "probability": 0.09388866649815049,
-            "total_goals": 0,
-            "outcome": "draw"
-          },
-          {
-            "score": "1-2",
-            "probability": 0.0913351778279353,
-            "total_goals": 3,
-            "outcome": "away"
-          },
-          {
-            "score": "1-0",
-            "probability": 0.08437575293717048,
-            "total_goals": 1,
-            "outcome": "home"
+            "outcome": "draw",
+            "rank_score": 0.6184975,
+            "market_odds": null
           },
           {
             "score": "2-1",
-            "probability": 0.05578499040223107,
+            "probability": 0.06014067905559004,
             "total_goals": 3,
-            "outcome": "home"
+            "outcome": "home",
+            "rank_score": 0.5472289034416515,
+            "market_odds": null
+          },
+          {
+            "score": "0-2",
+            "probability": 0.09285045482615154,
+            "total_goals": 2,
+            "outcome": "away",
+            "rank_score": 0.5241881035841754,
+            "market_odds": null
           },
           {
             "score": "0-3",
-            "probability": 0.049846829459027936,
+            "probability": 0.05373886686756936,
             "total_goals": 3,
-            "outcome": "away"
+            "outcome": "away",
+            "rank_score": 0.5178785755466125,
+            "market_odds": null
+          },
+          {
+            "score": "0-1",
+            "probability": 0.10695185147426302,
+            "total_goals": 1,
+            "outcome": "away",
+            "rank_score": 0.3788386436569607,
+            "market_odds": null
+          },
+          {
+            "score": "1-3",
+            "probability": 0.05698932494778706,
+            "total_goals": 4,
+            "outcome": "away",
+            "rank_score": 0.34278092001744664,
+            "market_odds": null
+          },
+          {
+            "score": "3-0",
+            "probability": 0.012244085589235124,
+            "total_goals": 3,
+            "outcome": "home",
+            "rank_score": 0.3276378435971514,
+            "market_odds": null
           }
         ]
       },
@@ -1286,6 +1816,7 @@
       "away": "Egnatia",
       "kickoff_cet": "2026-07-08 19:00",
       "kickoff_bjt": "2026-07-09 01:00",
+      "uefa_local_date": "2026-07-08",
       "second_round_path": "Winner faces Celje",
       "loser_path": "Conference League qualifying",
       "probabilities_90min": {
@@ -1294,76 +1825,98 @@
         "away": 0.2487670401640846
       },
       "expected_goals": {
-        "home": 1.39,
-        "away": 0.99
+        "home": 1.64,
+        "away": 1.17
       },
+      "market_snapshot": null,
       "direction_90min": "home",
       "advance_pick_over_two_legs": "Petrocub",
       "goals_range": "2-3",
       "total_goal_probabilities": {
-        "0-1": 0.31508471884129047,
-        "2-3": 0.4717181452844707,
-        "4+": 0.21319713587423883
+        "0-1": 0.23180039557015603,
+        "2-3": 0.464255718903767,
+        "4+": 0.303943885526077
       },
       "score_prediction": {
-        "main_score": "1-0",
+        "main_score": "2-1",
         "safe_scores": [
-          "1-0",
-          "2-0"
+          "2-1",
+          "3-0"
         ],
         "draw_protection": [
           "1-1",
-          "0-0"
+          "2-2"
         ],
-        "upset_score": "0-1",
+        "upset_score": "1-2",
+        "tail_scores": [
+          "1-2",
+          "3-0",
+          "0-3"
+        ],
         "top_scores": [
           {
-            "score": "1-0",
-            "probability": 0.1296332930756288,
-            "total_goals": 1,
-            "outcome": "home"
+            "score": "2-1",
+            "probability": 0.09557894562210804,
+            "total_goals": 3,
+            "outcome": "home",
+            "rank_score": 0.6983684409911849,
+            "market_odds": null
           },
           {
             "score": "1-1",
-            "probability": 0.12787005003192986,
+            "probability": 0.11648772064472014,
             "total_goals": 2,
-            "outcome": "draw"
-          },
-          {
-            "score": "0-0",
-            "probability": 0.09336064820537686,
-            "total_goals": 0,
-            "outcome": "draw"
-          },
-          {
-            "score": "0-1",
-            "probability": 0.09209077756028483,
-            "total_goals": 1,
-            "outcome": "away"
-          },
-          {
-            "score": "2-0",
-            "probability": 0.08999932517962123,
-            "total_goals": 2,
-            "outcome": "home"
-          },
-          {
-            "score": "2-1",
-            "probability": 0.08877517449814479,
-            "total_goals": 3,
-            "outcome": "home"
+            "outcome": "draw",
+            "rank_score": 0.618295,
+            "market_odds": null
           },
           {
             "score": "1-2",
-            "probability": 0.06306539511277064,
+            "probability": 0.06789875665348573,
             "total_goals": 3,
-            "outcome": "away"
+            "outcome": "away",
+            "rank_score": 0.574804359008815,
+            "market_odds": null
           },
           {
-            "score": "0-2",
-            "probability": 0.04541908970577088,
+            "score": "3-0",
+            "probability": 0.04484782587333238,
+            "total_goals": 3,
+            "outcome": "home",
+            "rank_score": 0.47190523848917043,
+            "market_odds": null
+          },
+          {
+            "score": "2-0",
+            "probability": 0.08198805151885978,
             "total_goals": 2,
-            "outcome": "away"
+            "outcome": "home",
+            "rank_score": 0.4642888279661023,
+            "market_odds": null
+          },
+          {
+            "score": "0-3",
+            "probability": 0.016078300944773798,
+            "total_goals": 3,
+            "outcome": "away",
+            "rank_score": 0.3434783718627906,
+            "market_odds": null
+          },
+          {
+            "score": "1-0",
+            "probability": 0.09992369322940871,
+            "total_goals": 1,
+            "outcome": "home",
+            "rank_score": 0.3343533501137264,
+            "market_odds": null
+          },
+          {
+            "score": "2-2",
+            "probability": 0.055711379139998705,
+            "total_goals": 4,
+            "outcome": "draw",
+            "rank_score": 0.3304000297633144,
+            "market_odds": null
           }
         ]
       },
