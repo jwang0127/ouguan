@@ -10,21 +10,21 @@
           "market": "胜平负",
           "pick": "主胜",
           "odds": 1.2,
-          "match": "Sabah vs The New Saints",
+          "match": "萨巴赫 对阵 新圣徒",
           "match_num": "周二201"
         },
         {
           "market": "胜平负",
           "pick": "主胜",
           "odds": 1.36,
-          "match": "Klaksvik vs Atert Bissen",
+          "match": "克拉克斯维克 对阵 比森阿泰尔",
           "match_num": "周二202"
         },
         {
           "market": "胜平负",
           "pick": "平局",
           "odds": 3.1,
-          "match": "Vikingur Reykjavik vs Gyori ETO",
+          "match": "雷克雅未克维京人 对阵 杰尔",
           "match_num": "周二203"
         }
       ],
@@ -39,21 +39,21 @@
           "market": "总进球",
           "pick": "3球",
           "odds": 3.4,
-          "match": "Sabah vs The New Saints",
+          "match": "萨巴赫 对阵 新圣徒",
           "match_num": "周二201"
         },
         {
           "market": "总进球",
           "pick": "3球",
           "odds": 3.5,
-          "match": "Klaksvik vs Atert Bissen",
+          "match": "克拉克斯维克 对阵 比森阿泰尔",
           "match_num": "周二202"
         },
         {
           "market": "总进球",
           "pick": "2球",
           "odds": 3.3,
-          "match": "Vikingur Reykjavik vs Gyori ETO",
+          "match": "雷克雅未克维京人 对阵 杰尔",
           "match_num": "周二203"
         }
       ],
@@ -68,21 +68,21 @@
           "market": "比分",
           "pick": "2-1",
           "odds": 7.0,
-          "match": "Sabah vs The New Saints",
+          "match": "萨巴赫 对阵 新圣徒",
           "match_num": "周二201"
         },
         {
           "market": "比分",
           "pick": "2-1",
           "odds": 6.8,
-          "match": "Klaksvik vs Atert Bissen",
+          "match": "克拉克斯维克 对阵 比森阿泰尔",
           "match_num": "周二202"
         },
         {
           "market": "比分",
           "pick": "1-1",
           "odds": 6.0,
-          "match": "Vikingur Reykjavik vs Gyori ETO",
+          "match": "雷克雅未克维京人 对阵 杰尔",
           "match_num": "周二203"
         }
       ],
@@ -97,21 +97,21 @@
           "market": "半全场",
           "pick": "胜/胜",
           "odds": 1.6,
-          "match": "Sabah vs The New Saints",
+          "match": "萨巴赫 对阵 新圣徒",
           "match_num": "周二201"
         },
         {
           "market": "半全场",
           "pick": "胜/胜",
           "odds": 1.9,
-          "match": "Klaksvik vs Atert Bissen",
+          "match": "克拉克斯维克 对阵 比森阿泰尔",
           "match_num": "周二202"
         },
         {
           "market": "半全场",
           "pick": "平/平",
           "odds": 5.2,
-          "match": "Vikingur Reykjavik vs Gyori ETO",
+          "match": "雷克雅未克维京人 对阵 杰尔",
           "match_num": "周二203"
         }
       ],

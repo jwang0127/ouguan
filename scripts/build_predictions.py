@@ -17,6 +17,67 @@ OUT_DATE = "20260707_20260708"
 BJT = timezone(timedelta(hours=8))
 SPORTTERY_SOURCE = Path(r"C:\Users\Administrator\Documents\世界杯预测\data\20260708.json")
 
+TEAM_ZH = {
+    "Sabah": "萨巴赫",
+    "The New Saints": "新圣徒",
+    "Lincoln Red Imps": "林肯红魔",
+    "Inter Escaldes": "英特埃斯卡尔德斯",
+    "Ararat-Armenia": "阿拉特亚美尼亚",
+    "Riga": "里加",
+    "Kauno Zalgiris": "考诺萨基列斯",
+    "Drita": "德利塔",
+    "Vardar": "瓦尔达尔",
+    "KuPS Kuopio": "库普斯",
+    "Floriana": "弗洛里亚纳",
+    "Shamrock Rovers": "沙姆洛克流浪",
+    "Tre Fiori": "特雷菲奥里",
+    "Larne": "拉恩",
+    "Borac": "巴尼亚卢卡战士",
+    "Levski Sofia": "索菲亚列夫斯基",
+    "Klaksvik": "克拉克斯维克",
+    "Atert Bissen": "比森阿泰尔",
+    "Vikingur Reykjavik": "雷克雅未克维京人",
+    "Gyori ETO": "杰尔",
+    "Kairat Almaty": "阿拉木图凯拉特",
+    "Sutjeska": "苏捷斯卡",
+    "Flora Tallinn": "塔林弗洛拉",
+    "Iberia Tbilisi": "第比利斯伊比利亚",
+    "Vitebsk": "维捷布斯克",
+    "Universitatea Craiova": "克拉约瓦大学",
+    "Petrocub": "佩特罗库布",
+    "Egnatia": "埃格纳蒂亚",
+    "Mjallby": "米亚尔比",
+    "Crvena Zvezda": "贝尔格莱德红星",
+    "Hapoel Beer-Sheva": "贝尔谢巴工人",
+    "Omonoia": "奥莫尼亚",
+    "Slovan Bratislava": "布拉迪斯拉发斯洛万",
+    "Celje": "采列",
+}
+
+
+def zh_team(name: str) -> str:
+    return TEAM_ZH.get(name, name)
+
+
+def zh_match(home: str, away: str) -> str:
+    return f"{zh_team(home)} 对阵 {zh_team(away)}"
+
+
+def zh_round(round_name: str) -> str:
+    return {
+        "First qualifying round - 1st leg": "第一轮资格赛首回合",
+    }.get(round_name, round_name)
+
+
+def zh_path(path: str) -> str:
+    out = path.replace("Winner faces ", "胜者下轮对阵")
+    out = out.replace("Conference League third qualifying round", "欧协联第三轮资格赛")
+    out = out.replace("Conference League qualifying", "欧协联资格赛")
+    for team in sorted(TEAM_ZH, key=len, reverse=True):
+        out = out.replace(team, TEAM_ZH[team])
+    return out
+
+
 SPORTTERY_TEAM_MAP = {
     "萨巴赫": "Sabah",
     "新圣徒": "The New Saints",
@@ -384,7 +445,7 @@ def market_pick_for_prediction(item: dict[str, Any]) -> dict[str, Any] | None:
     hafu = market.get("hafu") or {}
 
     return {
-        "match": f"{item['home']} vs {item['away']}",
+        "match": zh_match(item["home"], item["away"]),
         "match_num": market.get("match_num", ""),
         "wdl": {"market": "胜平负", "pick": label(direction), "odds": odds_float(had.get(direction))},
         "total_goals": {"market": "总进球", "pick": f"{total}球", "odds": odds_float(ttg.get(ttg_key))},
@@ -454,7 +515,7 @@ def render_parlay_section(payload: dict[str, Any]) -> str:
     return f"""
     <section class="summary" id="parlay">
       <h2>n 串组合参考</h2>
-      <p class="note">只使用已开售且已完成 UEFA 赛程核对的 Sporttery 欧冠场次生成，不把未开售场次强行纳入组合。</p>
+      <p class="note">只使用已开售且已完成欧足联赛程核对的中国竞彩网欧冠场次生成，不把未开售场次强行纳入组合。</p>
       {''.join(blocks)}
     </section>
     """
@@ -468,9 +529,9 @@ def render_index(predictions: list[dict[str, Any]]) -> str:
         p = item["probabilities_90min"]
         score = item["score_prediction"]
         rows.append(
-            f"<tr><td>{item['kickoff_bjt']}</td><td>{item['home']} vs {item['away']}</td>"
+            f"<tr><td>{item['kickoff_bjt']}</td><td>{zh_match(item['home'], item['away'])}</td>"
             f"<td>{label(item['direction_90min'])}</td><td>{score['main_score']}</td>"
-            f"<td>{item['goals_range']}</td><td>{item['advance_pick_over_two_legs']}</td>"
+            f"<td>{item['goals_range']}</td><td>{zh_team(item['advance_pick_over_two_legs'])}</td>"
             f"<td>{item['confidence']:.0%}</td></tr>"
         )
         top_scores = "".join(
@@ -479,20 +540,20 @@ def render_index(predictions: list[dict[str, Any]]) -> str:
         tail_scores = " / ".join(score.get("tail_scores", [])[:3]) or "-"
         lottery = ""
         if item.get("market_snapshot") and item["market_snapshot"].get("match_num"):
-            lottery = f"<p class=\"lottery\">{item['market_snapshot']['match_num']} Sporttery</p>"
+            lottery = f"<p class=\"lottery\">{item['market_snapshot']['match_num']} 竞彩赔率</p>"
         risks = "".join(f"<li>{risk}</li>" for risk in item["risk_tags"])
         cards.append(
             f"""
             <article class="match-card">
               <div class="match-head">
-                <div><p>{item['round']} | UEFA {item['uefa_local_date']}</p><h2>{item['home']} <small>vs</small> {item['away']}</h2>{lottery}</div>
-                <time>{item['kickoff_bjt']} BJT</time>
+                <div><p>{zh_round(item['round'])} | 欧足联当地日期 {item['uefa_local_date']}</p><h2>{zh_team(item['home'])} <small>对阵</small> {zh_team(item['away'])}</h2>{lottery}</div>
+                <time>{item['kickoff_bjt']} 北京时间</time>
               </div>
               <div class="metrics">
                 <div><small>90分钟</small><strong>{label(item['direction_90min'])}</strong><em>主 {p['home']:.0%} / 平 {p['draw']:.0%} / 客 {p['away']:.0%}</em></div>
                 <div><small>主比分</small><strong>{score['main_score']}</strong><em>稳胆 {' / '.join(score['safe_scores'])}</em></div>
-                <div><small>总进球</small><strong>{item['goals_range']}</strong><em>xG {item['expected_goals']['home']} - {item['expected_goals']['away']}</em></div>
-                <div><small>两回合倾向</small><strong>{item['advance_pick_over_two_legs']}</strong><em>{item['second_round_path']}</em></div>
+                <div><small>总进球</small><strong>{item['goals_range']}</strong><em>预期进球 {item['expected_goals']['home']} - {item['expected_goals']['away']}</em></div>
+                <div><small>两回合倾向</small><strong>{zh_team(item['advance_pick_over_two_legs'])}</strong><em>{zh_path(item['second_round_path'])}</em></div>
               </div>
               <div class="score-pool">{top_scores}</div>
               <p class="tail">平局保护：{' / '.join(score['draw_protection'])}；尾部防线：{tail_scores}；冷门：{score['upset_score']}</p>
@@ -510,9 +571,9 @@ def render_index(predictions: list[dict[str, Any]]) -> str:
 </head>
 <body>
   <header>
-    <p>UEFA Champions League 2026/27</p>
+    <p>2026/27 赛季欧洲冠军联赛</p>
     <h1>欧冠资格赛首轮预测看板</h1>
-    <span>生成时间：{datetime.now(BJT).strftime("%Y-%m-%d %H:%M")} BJT</span>
+    <span>生成时间：{datetime.now(BJT).strftime("%Y-%m-%d %H:%M")} 北京时间</span>
   </header>
   <main>
     <section class="summary">
@@ -523,7 +584,7 @@ def render_index(predictions: list[dict[str, Any]]) -> str:
     <section class="grid">{''.join(cards)}</section>
     <section class="sources">
       <h2>数据与模型说明</h2>
-      <p>赛程以 UEFA 官方资格赛页面为准；只覆盖 UEFA 当地日期 2026-07-07 和 2026-07-08 的欧冠资格赛首回合。已开售的周二201/202/203 接入 Sporttery 胜平负、总进球、比分和半全场赔率；未开售场次只用欧战系数和资格赛首回合模型，赔率维度降权。</p>
+      <p>赛程以欧足联官方资格赛页面为准；只覆盖欧足联当地日期 2026-07-07 和 2026-07-08 的欧冠资格赛首回合。已开售的周二201/202/203 接入中国竞彩网胜平负、总进球、比分和半全场赔率；未开售场次只用欧战系数和资格赛首回合模型，赔率维度降权。</p>
       <p>以上仅为公开信息整理后的娱乐分析，不构成投注建议。</p>
     </section>
   </main>
