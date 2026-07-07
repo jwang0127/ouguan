@@ -1,0 +1,121 @@
+{
+  "eligible_match_count": 3,
+  "sections": [
+    {
+      "key": "wdl",
+      "title": "胜平负 n串",
+      "leg_count": 3,
+      "legs": [
+        {
+          "market": "胜平负",
+          "pick": "主胜",
+          "odds": 1.2,
+          "match": "Sabah vs The New Saints",
+          "match_num": "周二201"
+        },
+        {
+          "market": "胜平负",
+          "pick": "主胜",
+          "odds": 1.36,
+          "match": "Klaksvik vs Atert Bissen",
+          "match_num": "周二202"
+        },
+        {
+          "market": "胜平负",
+          "pick": "平局",
+          "odds": 3.1,
+          "match": "Vikingur Reykjavik vs Gyori ETO",
+          "match_num": "周二203"
+        }
+      ],
+      "combined_odds": 5.059200000000001
+    },
+    {
+      "key": "total_goals",
+      "title": "总进球 n串",
+      "leg_count": 3,
+      "legs": [
+        {
+          "market": "总进球",
+          "pick": "3球",
+          "odds": 3.4,
+          "match": "Sabah vs The New Saints",
+          "match_num": "周二201"
+        },
+        {
+          "market": "总进球",
+          "pick": "3球",
+          "odds": 3.5,
+          "match": "Klaksvik vs Atert Bissen",
+          "match_num": "周二202"
+        },
+        {
+          "market": "总进球",
+          "pick": "2球",
+          "odds": 3.3,
+          "match": "Vikingur Reykjavik vs Gyori ETO",
+          "match_num": "周二203"
+        }
+      ],
+      "combined_odds": 39.269999999999996
+    },
+    {
+      "key": "score",
+      "title": "比分 n串",
+      "leg_count": 3,
+      "legs": [
+        {
+          "market": "比分",
+          "pick": "2-1",
+          "odds": 7.0,
+          "match": "Sabah vs The New Saints",
+          "match_num": "周二201"
+        },
+        {
+          "market": "比分",
+          "pick": "2-1",
+          "odds": 6.8,
+          "match": "Klaksvik vs Atert Bissen",
+          "match_num": "周二202"
+        },
+        {
+          "market": "比分",
+          "pick": "1-1",
+          "odds": 6.0,
+          "match": "Vikingur Reykjavik vs Gyori ETO",
+          "match_num": "周二203"
+        }
+      ],
+      "combined_odds": 285.6
+    },
+    {
+      "key": "hafu",
+      "title": "半全场 n串",
+      "leg_count": 3,
+      "legs": [
+        {
+          "market": "半全场",
+          "pick": "胜/胜",
+          "odds": 1.6,
+          "match": "Sabah vs The New Saints",
+          "match_num": "周二201"
+        },
+        {
+          "market": "半全场",
+          "pick": "胜/胜",
+          "odds": 1.9,
+          "match": "Klaksvik vs Atert Bissen",
+          "match_num": "周二202"
+        },
+        {
+          "market": "半全场",
+          "pick": "平/平",
+          "odds": 5.2,
+          "match": "Vikingur Reykjavik vs Gyori ETO",
+          "match_num": "周二203"
+        }
+      ],
+      "combined_odds": 15.808000000000002
+    }
+  ]
+}

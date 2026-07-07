@@ -333,9 +333,137 @@ def risk_tags(probs: dict[str, float], fixture: Fixture, home: dict[str, Any], a
     return tags or ["主模型方向稳定，但首回合仍需控制比分尾部"]
 
 
+def score_total(score: str) -> int:
+    home_goals, away_goals = score.split("-")
+    return int(home_goals) + int(away_goals)
+
+
+def format_odd(value: Any) -> str:
+    odd = odds_float(value)
+    return "-" if odd is None else f"{odd:.2f}"
+
+
+def hafu_pick_for_prediction(item: dict[str, Any]) -> str:
+    direction = item["direction_90min"]
+    probs = item["probabilities_90min"]
+    if direction == "draw":
+        return "dd"
+    if direction == "home":
+        return "hh" if probs["home"] >= 0.48 else "dh"
+    return "aa" if probs["away"] >= 0.48 else "da"
+
+
+def hafu_label(key: str) -> str:
+    labels = {
+        "hh": "胜/胜",
+        "hd": "胜/平",
+        "ha": "胜/负",
+        "dh": "平/胜",
+        "dd": "平/平",
+        "da": "平/负",
+        "ah": "负/胜",
+        "ad": "负/平",
+        "aa": "负/负",
+    }
+    return labels.get(key, key)
+
+
+def market_pick_for_prediction(item: dict[str, Any]) -> dict[str, Any] | None:
+    market = item.get("market_snapshot")
+    if not market:
+        return None
+
+    direction = item["direction_90min"]
+    main_score = item["score_prediction"]["main_score"]
+    total = score_total(main_score)
+    ttg_key = "s7" if total >= 7 else f"s{total}"
+    hafu_key = hafu_pick_for_prediction(item)
+    had = market.get("had") or {}
+    ttg = market.get("ttg") or {}
+    crs = market.get("crs") or {}
+    hafu = market.get("hafu") or {}
+
+    return {
+        "match": f"{item['home']} vs {item['away']}",
+        "match_num": market.get("match_num", ""),
+        "wdl": {"market": "胜平负", "pick": label(direction), "odds": odds_float(had.get(direction))},
+        "total_goals": {"market": "总进球", "pick": f"{total}球", "odds": odds_float(ttg.get(ttg_key))},
+        "score": {"market": "比分", "pick": main_score, "odds": odds_float(crs.get(main_score))},
+        "hafu": {"market": "半全场", "pick": hafu_label(hafu_key), "odds": odds_float(hafu.get(hafu_key))},
+    }
+
+
+def odds_product(values: list[float | None]) -> float | None:
+    result = 1.0
+    for value in values:
+        if value is None:
+            return None
+        result *= value
+    return result
+
+
+def parlay_payload(predictions: list[dict[str, Any]]) -> dict[str, Any]:
+    rows = [row for row in (market_pick_for_prediction(item) for item in predictions) if row]
+    sections = []
+    for key, title in [
+        ("wdl", "胜平负 n串"),
+        ("total_goals", "总进球 n串"),
+        ("score", "比分 n串"),
+        ("hafu", "半全场 n串"),
+    ]:
+        legs = []
+        for row in rows:
+            leg = dict(row[key])
+            leg["match"] = row["match"]
+            leg["match_num"] = row["match_num"]
+            legs.append(leg)
+        sections.append(
+            {
+                "key": key,
+                "title": title,
+                "leg_count": len(legs),
+                "legs": legs,
+                "combined_odds": odds_product([leg.get("odds") for leg in legs]),
+            }
+        )
+    return {"eligible_match_count": len(rows), "sections": sections}
+
+
+def render_parlay_section(payload: dict[str, Any]) -> str:
+    if payload["eligible_match_count"] == 0:
+        return ""
+    blocks = []
+    for section in payload["sections"]:
+        leg_rows = []
+        for leg in section["legs"]:
+            leg_rows.append(
+                f"<tr><td>{leg['match_num']}</td><td>{leg['match']}</td><td>{leg['market']}</td>"
+                f"<td>{leg['pick']}</td><td>{format_odd(leg.get('odds'))}</td></tr>"
+            )
+        combined = section.get("combined_odds")
+        combined_text = "-" if combined is None else f"{combined:.2f}"
+        blocks.append(
+            f"""
+            <div class="parlay-card">
+              <h3>{section['title']}（{section['leg_count']}串1）</h3>
+              <div class="table-wrap"><table><thead><tr><th>场次</th><th>比赛</th><th>玩法</th><th>模型选择</th><th>赔率</th></tr></thead><tbody>{''.join(leg_rows)}</tbody></table></div>
+              <p class="combined">组合赔率估算：<strong>{combined_text}</strong></p>
+            </div>
+            """
+        )
+    return f"""
+    <section class="summary" id="parlay">
+      <h2>n 串组合参考</h2>
+      <p class="note">只使用已开售且已完成 UEFA 赛程核对的 Sporttery 欧冠场次生成，不把未开售场次强行纳入组合。</p>
+      {''.join(blocks)}
+    </section>
+    """
+
+
 def render_index(predictions: list[dict[str, Any]]) -> str:
     rows = []
     cards = []
+    parlays = parlay_payload(predictions)
     for item in predictions:
         p = item["probabilities_90min"]
         score = item["score_prediction"]
@@ -391,6 +519,7 @@ def render_index(predictions: list[dict[str, Any]]) -> str:
       <h2>首轮首回合总览</h2>
       <div class="table-wrap"><table><thead><tr><th>北京时间</th><th>比赛</th><th>方向</th><th>主比分</th><th>总进球</th><th>两回合倾向</th><th>信心</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
     </section>
+    {render_parlay_section(parlays)}
     <section class="grid">{''.join(cards)}</section>
     <section class="sources">
       <h2>数据与模型说明</h2>
@@ -418,8 +547,10 @@ def main() -> int:
     odds.update(load_sporttery_ucl_odds())
     fixtures_payload = [fixture.__dict__ | {"kickoff_bjt": fixture.kickoff_bjt} for fixture in FIXTURES]
     predictions = [model_match(fixture, strengths, odds) for fixture in FIXTURES]
+    parlays = parlay_payload(predictions)
     write_json(DATA_DIR / f"fixtures_{OUT_DATE}.json", {"source": SOURCES[0], "matches": fixtures_payload})
     write_json(DATA_DIR / f"predictions_{OUT_DATE}.json", {"date_range": OUT_DATE, "matches": predictions})
+    write_json(DATA_DIR / f"parlay_{OUT_DATE}.json", parlays)
     write_json(DATA_DIR / "market_odds.json", odds)
     write_json(DATA_DIR / "sources.json", SOURCES)
     (ROOT / "index.html").write_text(render_index(predictions), encoding="utf-8")
