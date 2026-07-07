@@ -1,0 +1,306 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+from __future__ import annotations
+
+import json
+import math
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = ROOT / "data"
+OUT_DATE = "20260707_20260708"
+BJT = timezone(timedelta(hours=8))
+
+
+SOURCES = [
+    {
+        "name": "UEFA Champions League qualifying fixtures",
+        "url": "https://www.uefa.com/uefachampionsleague/news/02a6-20e5a8be4e63-ae971c582f8c-1000--champions-league-qualifying-fixtures-dates-how-it-works/",
+        "used_for": "Official fixtures, dates, kick-off times, round structure and progression rules",
+    },
+    {
+        "name": "UEFA rankings",
+        "url": "https://www.uefa.com/nationalassociations/uefarankings/",
+        "used_for": "Club coefficient and seeding concept",
+    },
+    {
+        "name": "Football Coefficient",
+        "url": "https://www.football-coefficient.eu/",
+        "used_for": "Cross-check for club/country coefficient context",
+    },
+]
+
+
+@dataclass(frozen=True)
+class Fixture:
+    match_id: str
+    date: str
+    kickoff_cet: str
+    home: str
+    away: str
+    second_round_path: str
+    loser_path: str
+
+    @property
+    def kickoff_bjt(self) -> str:
+        dt = datetime.strptime(f"{self.date} {self.kickoff_cet}", "%Y-%m-%d %H:%M")
+        return (dt.replace(tzinfo=timezone(timedelta(hours=2))).astimezone(BJT)).strftime("%Y-%m-%d %H:%M")
+
+
+FIXTURES = [
+    Fixture("q1-01", "2026-07-07", "18:00", "Sabah", "The New Saints", "Winner faces Vardar/KuPS Kuopio", "Conference League qualifying"),
+    Fixture("q1-02", "2026-07-07", "18:00", "Lincoln Red Imps", "Inter Escaldes", "Winner faces Mjallby", "Conference League third qualifying round"),
+    Fixture("q1-03", "2026-07-07", "18:00", "Ararat-Armenia", "Riga", "Winner faces Floriana/Shamrock Rovers", "Conference League qualifying"),
+    Fixture("q1-04", "2026-07-07", "18:00", "Kauno Zalgiris", "Drita", "Winner faces Klaksvik/Atert Bissen", "Conference League qualifying"),
+    Fixture("q1-05", "2026-07-07", "19:00", "Vardar", "KuPS Kuopio", "Winner faces Sabah/The New Saints", "Conference League qualifying"),
+    Fixture("q1-06", "2026-07-07", "19:30", "Floriana", "Shamrock Rovers", "Winner faces Ararat-Armenia/Riga", "Conference League qualifying"),
+    Fixture("q1-07", "2026-07-07", "20:30", "Tre Fiori", "Larne", "Winner faces Crvena Zvezda", "Conference League third qualifying round"),
+    Fixture("q1-08", "2026-07-07", "20:30", "Borac", "Levski Sofia", "Winner faces Vitebsk/Universitatea Craiova", "Conference League qualifying"),
+    Fixture("q1-09", "2026-07-07", "20:45", "Klaksvik", "Atert Bissen", "Winner faces Kauno Zalgiris/Drita", "Conference League qualifying"),
+    Fixture("q1-10", "2026-07-07", "21:00", "Vikingur Reykjavik", "Gyori ETO", "Winner faces Hapoel Beer-Sheva", "Conference League qualifying"),
+    Fixture("q1-11", "2026-07-08", "17:00", "Kairat Almaty", "Sutjeska", "Winner faces Omonoia", "Conference League qualifying"),
+    Fixture("q1-12", "2026-07-08", "18:00", "Flora Tallinn", "Iberia Tbilisi", "Winner faces Slovan Bratislava", "Conference League qualifying"),
+    Fixture("q1-13", "2026-07-08", "19:00", "Vitebsk", "Universitatea Craiova", "Winner faces Borac/Levski Sofia", "Conference League qualifying"),
+    Fixture("q1-14", "2026-07-08", "19:00", "Petrocub", "Egnatia", "Winner faces Celje", "Conference League qualifying"),
+]
+
+
+def read_json(path: Path, default: Any) -> Any:
+    if not path.exists():
+        return default
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def write_json(path: Path, payload: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def logistic(x: float) -> float:
+    return 1 / (1 + math.exp(-x))
+
+
+def poisson(k: int, lam: float) -> float:
+    return math.exp(-lam) * (lam**k) / math.factorial(k)
+
+
+def normalize_probs(values: dict[str, float]) -> dict[str, float]:
+    total = sum(values.values())
+    return {key: value / total for key, value in values.items()}
+
+
+def market_probs(match_key: str, odds: dict[str, Any]) -> dict[str, float] | None:
+    row = odds.get(match_key)
+    if not row:
+        return None
+    raw = {key: 1 / float(row[key]) for key in ("home", "draw", "away") if row.get(key)}
+    return normalize_probs(raw) if len(raw) == 3 else None
+
+
+def outcome_from_score(home_goals: int, away_goals: int) -> str:
+    if home_goals > away_goals:
+        return "home"
+    if home_goals < away_goals:
+        return "away"
+    return "draw"
+
+
+def score_matrix(home_xg: float, away_xg: float) -> list[dict[str, Any]]:
+    rows = []
+    for h in range(6):
+        for a in range(6):
+            prob = poisson(h, home_xg) * poisson(a, away_xg)
+            rows.append({"score": f"{h}-{a}", "probability": prob, "total_goals": h + a, "outcome": outcome_from_score(h, a)})
+    total = sum(row["probability"] for row in rows)
+    for row in rows:
+        row["probability"] = row["probability"] / total
+    return sorted(rows, key=lambda row: row["probability"], reverse=True)
+
+
+def pick_scores(matrix: list[dict[str, Any]], main_outcome: str) -> dict[str, Any]:
+    main_pool = [row for row in matrix if row["outcome"] == main_outcome] or matrix
+    draw_pool = [row for row in matrix if row["outcome"] == "draw"]
+    upset_outcome = "away" if main_outcome == "home" else "home"
+    upset_pool = [row for row in matrix if row["outcome"] == upset_outcome]
+    return {
+        "main_score": main_pool[0]["score"],
+        "safe_scores": [row["score"] for row in main_pool[:2]],
+        "draw_protection": [row["score"] for row in draw_pool[:2]],
+        "upset_score": upset_pool[0]["score"] if upset_pool else draw_pool[0]["score"],
+        "top_scores": matrix[:8],
+    }
+
+
+def model_match(fixture: Fixture, strengths: dict[str, Any], odds: dict[str, Any]) -> dict[str, Any]:
+    home = strengths[fixture.home]
+    away = strengths[fixture.away]
+    rating_gap = home["rating"] - away["rating"]
+    coef_gap = home["coefficient"] - away["coefficient"]
+    country_gap = home["country_strength"] - away["country_strength"]
+    seed_gap = (1 if home.get("seeded") else 0) - (1 if away.get("seeded") else 0)
+    home_edge = 4.0
+
+    strength_signal = (rating_gap + home_edge) * 0.055 + coef_gap * 0.018 + country_gap * 0.012 + seed_gap * 0.18
+    home_raw = logistic(strength_signal)
+    away_raw = logistic(-strength_signal)
+    draw_raw = 0.28 + max(0, 0.08 - abs(strength_signal) * 0.03)
+    model_probs = normalize_probs({"home": home_raw, "draw": draw_raw, "away": away_raw})
+
+    key = f"{fixture.home}|{fixture.away}"
+    market = market_probs(key, odds)
+    if market:
+        probs = normalize_probs({k: model_probs[k] * 0.72 + market[k] * 0.28 for k in model_probs})
+        market_note = "market odds blended"
+    else:
+        probs = model_probs
+        market_note = "no market odds snapshot; coefficient/form model only"
+
+    tempo = 2.25 + abs(strength_signal) * 0.18
+    home_share = 0.48 + (probs["home"] - probs["away"]) * 0.42
+    home_xg = max(0.45, min(2.65, tempo * home_share))
+    away_xg = max(0.35, min(2.35, tempo - home_xg))
+    matrix = score_matrix(home_xg, away_xg)
+    main_outcome = max(probs, key=probs.get)
+    scores = pick_scores(matrix, main_outcome)
+    total_probs = {
+        "0-1": sum(row["probability"] for row in matrix if row["total_goals"] <= 1),
+        "2-3": sum(row["probability"] for row in matrix if 2 <= row["total_goals"] <= 3),
+        "4+": sum(row["probability"] for row in matrix if row["total_goals"] >= 4),
+    }
+    advance_pick = fixture.home if probs["home"] >= probs["away"] else fixture.away
+    confidence = max(probs.values())
+
+    return {
+        "match_id": fixture.match_id,
+        "round": "First qualifying round - 1st leg",
+        "home": fixture.home,
+        "away": fixture.away,
+        "kickoff_cet": f"{fixture.date} {fixture.kickoff_cet}",
+        "kickoff_bjt": fixture.kickoff_bjt,
+        "second_round_path": fixture.second_round_path,
+        "loser_path": fixture.loser_path,
+        "probabilities_90min": probs,
+        "expected_goals": {"home": round(home_xg, 2), "away": round(away_xg, 2)},
+        "direction_90min": main_outcome,
+        "advance_pick_over_two_legs": advance_pick,
+        "goals_range": max(total_probs, key=total_probs.get),
+        "total_goal_probabilities": total_probs,
+        "score_prediction": scores,
+        "confidence": confidence,
+        "risk_tags": risk_tags(probs, fixture, home, away),
+        "model_notes": [
+            market_note,
+            "first-leg model separates 90-minute result from two-leg advancement",
+            "draw protection is raised when strength gap is narrow or away seeded side is stronger",
+        ],
+    }
+
+
+def risk_tags(probs: dict[str, float], fixture: Fixture, home: dict[str, Any], away: dict[str, Any]) -> list[str]:
+    tags = []
+    if max(probs.values()) < 0.44:
+        tags.append("方向分歧大，优先防平")
+    if away.get("seeded") and probs["home"] >= probs["away"]:
+        tags.append("客队种子/欧战经验带来次回合修正风险")
+    if fixture.date == "2026-07-07" and fixture.kickoff_cet >= "20:30":
+        tags.append("晚场节奏波动，比分尾部风险上升")
+    if abs(home["rating"] - away["rating"]) <= 3:
+        tags.append("实力接近，一球差或平局权重较高")
+    return tags or ["主模型方向稳定，但首回合仍需控制比分尾部"]
+
+
+def render_index(predictions: list[dict[str, Any]]) -> str:
+    rows = []
+    cards = []
+    for item in predictions:
+        p = item["probabilities_90min"]
+        score = item["score_prediction"]
+        rows.append(
+            f"<tr><td>{item['kickoff_bjt']}</td><td>{item['home']} vs {item['away']}</td>"
+            f"<td>{label(item['direction_90min'])}</td><td>{score['main_score']}</td>"
+            f"<td>{item['goals_range']}</td><td>{item['advance_pick_over_two_legs']}</td>"
+            f"<td>{item['confidence']:.0%}</td></tr>"
+        )
+        top_scores = "".join(
+            f"<span>{row['score']} <b>{row['probability']:.0%}</b></span>" for row in score["top_scores"][:5]
+        )
+        risks = "".join(f"<li>{risk}</li>" for risk in item["risk_tags"])
+        cards.append(
+            f"""
+            <article class="match-card">
+              <div class="match-head">
+                <div><p>{item['round']}</p><h2>{item['home']} <small>vs</small> {item['away']}</h2></div>
+                <time>{item['kickoff_bjt']} BJT</time>
+              </div>
+              <div class="metrics">
+                <div><small>90分钟</small><strong>{label(item['direction_90min'])}</strong><em>主 {p['home']:.0%} / 平 {p['draw']:.0%} / 客 {p['away']:.0%}</em></div>
+                <div><small>主比分</small><strong>{score['main_score']}</strong><em>稳胆 {' / '.join(score['safe_scores'])}</em></div>
+                <div><small>总进球</small><strong>{item['goals_range']}</strong><em>xG {item['expected_goals']['home']} - {item['expected_goals']['away']}</em></div>
+                <div><small>两回合倾向</small><strong>{item['advance_pick_over_two_legs']}</strong><em>{item['second_round_path']}</em></div>
+              </div>
+              <div class="score-pool">{top_scores}</div>
+              <ul>{risks}</ul>
+            </article>
+            """
+        )
+    return f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>欧冠资格赛预测看板</title>
+  <style>{css()}</style>
+</head>
+<body>
+  <header>
+    <p>UEFA Champions League 2026/27</p>
+    <h1>欧冠资格赛首轮预测看板</h1>
+    <span>生成时间：{datetime.now(BJT).strftime("%Y-%m-%d %H:%M")} BJT</span>
+  </header>
+  <main>
+    <section class="summary">
+      <h2>首轮首回合总览</h2>
+      <div class="table-wrap"><table><thead><tr><th>北京时间</th><th>比赛</th><th>方向</th><th>主比分</th><th>总进球</th><th>两回合倾向</th><th>信心</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+    </section>
+    <section class="grid">{''.join(cards)}</section>
+    <section class="sources">
+      <h2>数据与模型说明</h2>
+      <p>赛程以 UEFA 官方资格赛页面为准；模型沿用世界杯看板的“赛程优先、市场可选、比分矩阵前置、冷门防线独立展示”流程。没有实时盘口时，赔率维度降权，不编造盘口。</p>
+      <p>以上仅为公开信息整理后的娱乐分析，不构成投注建议。</p>
+    </section>
+  </main>
+</body>
+</html>"""
+
+
+def label(direction: str) -> str:
+    return {"home": "主胜", "draw": "平局", "away": "客胜"}[direction]
+
+
+def css() -> str:
+    return """
+*{box-sizing:border-box}body{margin:0;font-family:Arial,'Microsoft YaHei',sans-serif;background:#f4f7f6;color:#15201d}header{padding:32px 5vw;background:#12332c;color:white}header p{margin:0 0 8px;color:#9ed8c7;text-transform:uppercase;letter-spacing:.08em}h1{margin:0;font-size:34px}header span{display:block;margin-top:12px;color:#c8ded7}main{max-width:1240px;margin:0 auto;padding:28px 20px}.summary,.sources{background:white;border:1px solid #dce6e2;border-radius:8px;padding:20px;margin-bottom:20px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{padding:12px 10px;border-bottom:1px solid #e6eeeb;text-align:left;white-space:nowrap}th{font-size:13px;color:#5b6d67;background:#f6faf8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}.match-card{background:white;border:1px solid #dce6e2;border-radius:8px;padding:18px}.match-head{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #e6eeeb;padding-bottom:14px}.match-head p{margin:0 0 6px;color:#65746f;font-size:13px}.match-head h2{font-size:20px;margin:0}.match-head small{color:#72817c}.match-head time{font-weight:700;color:#1f6f5b;white-space:nowrap}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.metrics div{background:#f6faf8;border:1px solid #e2ebe7;border-radius:8px;padding:12px;min-height:96px}.metrics small,.metrics em{display:block;color:#65746f;font-style:normal}.metrics strong{display:block;font-size:24px;margin:6px 0;color:#143b33}.score-pool{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.score-pool span{background:#eaf4f0;border:1px solid #d7e8e1;border-radius:999px;padding:7px 10px;font-size:13px}.match-card ul{margin:12px 0 0;padding-left:20px;color:#455550}.sources p{line-height:1.75}@media(max-width:640px){h1{font-size:26px}.metrics{grid-template-columns:1fr}.match-head{display:block}.match-head time{display:block;margin-top:10px}}"""
+
+
+def main() -> int:
+    DATA_DIR.mkdir(exist_ok=True)
+    strengths = read_json(DATA_DIR / "team_strength_overrides.json", {})
+    odds = read_json(DATA_DIR / "market_odds.json", {})
+    fixtures_payload = [fixture.__dict__ | {"kickoff_bjt": fixture.kickoff_bjt} for fixture in FIXTURES]
+    predictions = [model_match(fixture, strengths, odds) for fixture in FIXTURES]
+    write_json(DATA_DIR / f"fixtures_{OUT_DATE}.json", {"source": SOURCES[0], "matches": fixtures_payload})
+    write_json(DATA_DIR / f"predictions_{OUT_DATE}.json", {"date_range": OUT_DATE, "matches": predictions})
+    write_json(DATA_DIR / "sources.json", SOURCES)
+    (ROOT / "index.html").write_text(render_index(predictions), encoding="utf-8")
+    print(f"Generated {ROOT / 'index.html'}")
+    print(f"Generated {DATA_DIR / f'predictions_{OUT_DATE}.json'}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

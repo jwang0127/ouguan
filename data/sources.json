@@ -1,0 +1,17 @@
+[
+  {
+    "name": "UEFA Champions League qualifying fixtures",
+    "url": "https://www.uefa.com/uefachampionsleague/news/02a6-20e5a8be4e63-ae971c582f8c-1000--champions-league-qualifying-fixtures-dates-how-it-works/",
+    "used_for": "Official fixtures, dates, kick-off times, round structure and progression rules"
+  },
+  {
+    "name": "UEFA rankings",
+    "url": "https://www.uefa.com/nationalassociations/uefarankings/",
+    "used_for": "Club coefficient and seeding concept"
+  },
+  {
+    "name": "Football Coefficient",
+    "url": "https://www.football-coefficient.eu/",
+    "used_for": "Cross-check for club/country coefficient context"
+  }
+]

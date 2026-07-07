@@ -1,0 +1,149 @@
+{
+  "source": {
+    "name": "UEFA Champions League qualifying fixtures",
+    "url": "https://www.uefa.com/uefachampionsleague/news/02a6-20e5a8be4e63-ae971c582f8c-1000--champions-league-qualifying-fixtures-dates-how-it-works/",
+    "used_for": "Official fixtures, dates, kick-off times, round structure and progression rules"
+  },
+  "matches": [
+    {
+      "match_id": "q1-01",
+      "date": "2026-07-07",
+      "kickoff_cet": "18:00",
+      "home": "Sabah",
+      "away": "The New Saints",
+      "second_round_path": "Winner faces Vardar/KuPS Kuopio",
+      "loser_path": "Conference League qualifying",
+      "kickoff_bjt": "2026-07-08 00:00"
+    },
+    {
+      "match_id": "q1-02",
+      "date": "2026-07-07",
+      "kickoff_cet": "18:00",
+      "home": "Lincoln Red Imps",
+      "away": "Inter Escaldes",
+      "second_round_path": "Winner faces Mjallby",
+      "loser_path": "Conference League third qualifying round",
+      "kickoff_bjt": "2026-07-08 00:00"
+    },
+    {
+      "match_id": "q1-03",
+      "date": "2026-07-07",
+      "kickoff_cet": "18:00",
+      "home": "Ararat-Armenia",
+      "away": "Riga",
+      "second_round_path": "Winner faces Floriana/Shamrock Rovers",
+      "loser_path": "Conference League qualifying",
+      "kickoff_bjt": "2026-07-08 00:00"
+    },
+    {
+      "match_id": "q1-04",
+      "date": "2026-07-07",
+      "kickoff_cet": "18:00",
+      "home": "Kauno Zalgiris",
+      "away": "Drita",
+      "second_round_path": "Winner faces Klaksvik/Atert Bissen",
+      "loser_path": "Conference League qualifying",
+      "kickoff_bjt": "2026-07-08 00:00"
+    },
+    {
+      "match_id": "q1-05",
+      "date": "2026-07-07",
+      "kickoff_cet": "19:00",
+      "home": "Vardar",
+      "away": "KuPS Kuopio",
+      "second_round_path": "Winner faces Sabah/The New Saints",
+      "loser_path": "Conference League qualifying",
+      "kickoff_bjt": "2026-07-08 01:00"
+    },
+    {
+      "match_id": "q1-06",
+      "date": "2026-07-07",
+      "kickoff_cet": "19:30",
+      "home": "Floriana",
+      "away": "Shamrock Rovers",
+      "second_round_path": "Winner faces Ararat-Armenia/Riga",
+      "loser_path": "Conference League qualifying",
+      "kickoff_bjt": "2026-07-08 01:30"
+    },
+    {
+      "match_id": "q1-07",
+      "date": "2026-07-07",
+      "kickoff_cet": "20:30",
+      "home": "Tre Fiori",
+      "away": "Larne",
+      "second_round_path": "Winner faces Crvena Zvezda",
+      "loser_path": "Conference League third qualifying round",
+      "kickoff_bjt": "2026-07-08 02:30"
+    },
+    {
+      "match_id": "q1-08",
+      "date": "2026-07-07",
+      "kickoff_cet": "20:30",
+      "home": "Borac",
+      "away": "Levski Sofia",
+      "second_round_path": "Winner faces Vitebsk/Universitatea Craiova",
+      "loser_path": "Conference League qualifying",
+      "kickoff_bjt": "2026-07-08 02:30"
+    },
+    {
+      "match_id": "q1-09",
+      "date": "2026-07-07",
+      "kickoff_cet": "20:45",
+      "home": "Klaksvik",
+      "away": "Atert Bissen",
+      "second_round_path": "Winner faces Kauno Zalgiris/Drita",
+      "loser_path": "Conference League qualifying",
+      "kickoff_bjt": "2026-07-08 02:45"
+    },
+    {
+      "match_id": "q1-10",
+      "date": "2026-07-07",
+      "kickoff_cet": "21:00",
+      "home": "Vikingur Reykjavik",
+      "away": "Gyori ETO",
+      "second_round_path": "Winner faces Hapoel Beer-Sheva",
+      "loser_path": "Conference League qualifying",
+      "kickoff_bjt": "2026-07-08 03:00"
+    },
+    {
+      "match_id": "q1-11",
+      "date": "2026-07-08",
+      "kickoff_cet": "17:00",
+      "home": "Kairat Almaty",
+      "away": "Sutjeska",
+      "second_round_path": "Winner faces Omonoia",
+      "loser_path": "Conference League qualifying",
+      "kickoff_bjt": "2026-07-08 23:00"
+    },
+    {
+      "match_id": "q1-12",
+      "date": "2026-07-08",
+      "kickoff_cet": "18:00",
+      "home": "Flora Tallinn",
+      "away": "Iberia Tbilisi",
+      "second_round_path": "Winner faces Slovan Bratislava",
+      "loser_path": "Conference League qualifying",
+      "kickoff_bjt": "2026-07-09 00:00"
+    },
+    {
+      "match_id": "q1-13",
+      "date": "2026-07-08",
+      "kickoff_cet": "19:00",
+      "home": "Vitebsk",
+      "away": "Universitatea Craiova",
+      "second_round_path": "Winner faces Borac/Levski Sofia",
+      "loser_path": "Conference League qualifying",
+      "kickoff_bjt": "2026-07-09 01:00"
+    },
+    {
+      "match_id": "q1-14",
+      "date": "2026-07-08",
+      "kickoff_cet": "19:00",
+      "home": "Petrocub",
+      "away": "Egnatia",
+      "second_round_path": "Winner faces Celje",
+      "loser_path": "Conference League qualifying",
+      "kickoff_bjt": "2026-07-09 01:00"
+    }
+  ]
+}
