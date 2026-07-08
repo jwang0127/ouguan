@@ -549,7 +549,7 @@ def render_index(predictions: list[dict[str, Any]]) -> str:
             f"<td>{item['confidence']:.0%}</td></tr>"
         )
         top_scores = "".join(
-            f"<span>{row['score']} <b>{row['probability']:.0%}</b></span>" for row in score["top_scores"][:8]
+            f"<span>{row['score']} <b>{row['probability']:.1%}</b></span>" for row in score["top_scores"][:8]
         )
         tail_scores = " / ".join(score.get("tail_scores", [])[:3]) or "-"
         lottery = ""
